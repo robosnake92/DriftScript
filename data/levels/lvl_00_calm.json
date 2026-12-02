@@ -1,0 +1,15 @@
+{
+  "id": "lvl_00_calm",
+  "word": "HI",
+  "origin": [560, 200],
+  "reveal": 12.0,
+  "window": 0.0,
+  "seed": 1,
+  "start": [60, 300],
+  "start_heading_deg": 0,
+  "lens": "full",
+  "sky": "sky_noon",
+  "wind": {},
+  "stars": null,
+  "first_order": true
+}

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Balance" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/defs/balance.gd" id="1_balance"]
+
+[resource]
+script = ExtResource("1_balance")
+sim_hz = 30
+plane_speed = 100.0
+turn_rate_deg = 540.0
+cursor_deadzone = 6.0
+airspace = Rect2(20, 40, 1240, 520)
+smoke_r0 = 5.0
+smoke_growth = 0.2
+smoke_alpha_min = 0.45
+smoke_fade_s = 90.0
+max_particles = 4000
+glyph_unit = 20.0
+letter_pitch = 110.0
+line_pitch = 160.0
+score_sample_spacing = 6.0
+cover_slack = 6.0
+stroke_tol = 14.0
+slot_margin_x = 15.0
+slot_margin_y = 20.0
+star_thresholds = PackedFloat32Array(0.45, 0.65, 0.8)
+solver_min_score = 0.85
+forecast_dt = 0.2
+lens_tail_s = 1.0
+max_snapshots = 32
+reveal_moments = 5
+moment_min_gap = 0.5
+wind_cap = 40.0
+window_deform_cap = 3.0
+thermal_ramp = 40.0
+solver_sample_spacing = 4.0
+solver_approach = 20.0
+solver_lookahead_ticks = 6
+solver_end_margin = 0.5
+sloppy_delay = 0.5
+sloppy_wobble_px = 6.0
+sloppy_wobble_hz = 0.2
+crowd_count = 120
+mote_count = 220

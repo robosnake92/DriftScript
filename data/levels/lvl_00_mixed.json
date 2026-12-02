@@ -1,0 +1,20 @@
+{
+  "id": "lvl_00_mixed",
+  "word": "AZ",
+  "origin": [600, 200],
+  "reveal": 24.0,
+  "window": 0.0,
+  "seed": 2,
+  "start": [60, 300],
+  "start_heading_deg": 0,
+  "lens": 4.0,
+  "sky": "sky_noon",
+  "wind": {
+    "base": [8, 0],
+    "shear": [[150, 6], [400, -2]],
+    "thermals": [{"x": 500, "sigma": 50, "lift": 15, "top": 80, "bottom": 560}],
+    "gusts": [{"t0": 10, "dur": 3, "u": 20, "v": 0}]
+  },
+  "stars": null,
+  "first_order": false
+}
