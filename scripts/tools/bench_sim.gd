@@ -17,4 +17,10 @@ func _initialize() -> void:
 		smoke.advect(field, 9.0 + k * dt, dt)
 	var per_tick_ms := (Time.get_ticks_usec() - started) / 1000.0 / TICKS
 	print("advection, %d particles on %s: %.2f ms per tick" % [PARTICLES, level.id, per_tick_ms])
+	for id in ["lvl_00_spike_steady", "lvl_00_spike_shear", "lvl_00_spike_thermal",
+			"lvl_00_spike_gust", "lvl_00_spike_window"]:
+		var spike := LevelLoader.load_level(id, balance).level
+		var planned := Time.get_ticks_msec()
+		SolverPlanner.plan(spike, balance, SolverPlanner.Mode.EXACT)
+		print("solver planning, %s: %.2f s" % [id, (Time.get_ticks_msec() - planned) / 1000.0])
 	quit()

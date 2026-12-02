@@ -9,10 +9,18 @@ var plane: PlaneState
 var smoke: SmokeField
 var tick: int = 0
 var outcome: Outcome = Outcome.RUNNING
+var layout: WordLayout
+var moment_ticks: PackedInt32Array
+var moments: Array[Legibility.MomentReport] = []
+# Particle positions at each scored moment; emission stops at the first moment, so emit times
+# never change afterwards.
+var moment_positions: Array[PackedVector2Array] = []
+var result: Legibility.LegibilityResult
 
 var _smoke_was_on: bool = false
 var _first_moment_tick: int
 var _end_tick: int
+var _thresholds: PackedFloat32Array
 
 
 func _init(level_def: LevelDef, balance_res: Balance) -> void:
@@ -21,8 +29,11 @@ func _init(level_def: LevelDef, balance_res: Balance) -> void:
 	wind = WindField.new(level.wind, balance)
 	plane = PlaneState.new(level.start, deg_to_rad(level.start_heading_deg))
 	smoke = SmokeField.new(balance.max_particles)
-	_first_moment_tick = _to_tick(level.reveal)
-	_end_tick = _to_tick(level.end_time())
+	layout = WordLayout.new(level, balance)
+	moment_ticks = Reveal.moment_ticks(level, balance)
+	_first_moment_tick = moment_ticks[0]
+	_end_tick = moment_ticks[moment_ticks.size() - 1]
+	_thresholds = level.stars if not level.stars.is_empty() else balance.star_thresholds
 
 
 func dt() -> float:
@@ -57,13 +68,22 @@ func step(input: SimInput) -> Array[SimEvent]:
 		events.append(SimEvent.new(SimEvent.Kind.STROKE_END, tick))
 	_smoke_was_on = writing
 	tick = next_tick
-	if tick == _first_moment_tick:
+	if moment_ticks.has(tick):
+		_score_moment()
 		events.append(SimEvent.new(SimEvent.Kind.REVEAL_MOMENT, tick))
 	if tick >= _end_tick:
 		outcome = Outcome.FINISHED
+		result = Legibility.summarise(moments, _thresholds)
 		events.append(SimEvent.new(SimEvent.Kind.FINISHED, tick))
 	return events
 
 
-func _to_tick(seconds: float) -> int:
-	return roundi(seconds * balance.sim_hz)
+func _score_moment() -> void:
+	var t := time()
+	var offsets := Legibility.zero_offsets(layout)
+	if tick != _first_moment_tick:
+		offsets = Legibility.slot_offsets(layout, wind, first_moment_time(), t, balance)
+	var snapshot := smoke.positions.duplicate()
+	moment_positions.append(snapshot)
+	moments.append(Legibility.score_moment(
+		layout, snapshot, smoke.emit_times.duplicate(), t, offsets, balance))

@@ -48,8 +48,10 @@ scripts/
   bots/
     bot.gd                    # Bot base: input_for(sim) -> SimInput
     solver_planner.gd         # SolverPlanner: back trajectories → per-tick plan
-    solver_bot.gd             # flies a plan (also used by heuristic and sloppy)
-    naive_bot.gd, null_bot.gd, random_bot.gd
+    plan.gd                   # Plan: per-tick cursor target and smoke flag, late / airspace flags
+    solver_bot.gd             # flies a Plan (solver, heuristic, sloppy, naive)
+    naive_bot.gd              # NaiveBot.plan(): undistorted writing as a Plan
+    null_bot.gd, random_bot.gd
     bot_runner.gd             # BotRunner.run(level_id, bot_id) -> report Dictionary
   flight/
     flight_scene.gd           # owns FlightSim; mouse → SimInput; steps at 30 Hz; routes events
@@ -230,8 +232,10 @@ class LegibilityResult: moments: Array[MomentReport], legibility: float, stars: 
 ```
 - Slot offset per moment: advect each slot centre from the first moment to this moment with
   the same RK2 and dt as the smoke (zero for the first moment).
-- Particles are binned into a 16 px grid once per moment; coverage and precision queries
-  look only at neighbouring bins. Algorithm and constants exactly as in `game-design.md`.
+- Particles are assigned to slot regions once per moment; coverage and precision queries
+  then run over each region's own particles only (hundreds at most), so no spatial grid is
+  needed. Algorithm and constants exactly as in `game-design.md`. `FlightSim` keeps the
+  particle positions of every scored moment in `moment_positions`.
 - The overlay draws `covered`, `on_letter` and region membership from the report.
 
 ## Forecast
@@ -280,7 +284,10 @@ within 2 px of the actual particle at the first moment.
   Measured with `bench_sim.gd` on `lvl_00_mixed` (2026-12-01): **3.2-4.6 ms per tick** for 2760 particles. Levers: shear LUT, gust cache,
   thermal skip when |x − x_c| > 3σ.
 - **Solver planning:** ≤ 20 s per level headless, ≤ 30 s for the finale (estimated ~8 s from
-  the advection rate). Lever: `solver_sample_spacing` 4 → 6 px.
+  the advection rate). Lever: `solver_sample_spacing` 4 → 6 px. Measured with `bench_sim.gd`
+  (2026-12-01): 0.12 s (`steady`), 0.14 s (`shear`), 0.24 s (`thermal`), 0.15 s (`gust`),
+  0.42 s (`window`). Trajectories are computed per stroke from the stroke's start tick, batched
+  by tick so each tick evaluates the gust once.
 - **Forecast:** ≤ 1.5 ms per marker update with 92 s remaining.
 - **Full `./playtime.sh`:** ≤ 6 minutes wall clock.
 

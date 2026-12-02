@@ -35,6 +35,13 @@ func at(p: Vector2, t: float) -> Vector2:
 	return spatial(p, gust_at(t))
 
 
+# One midpoint RK2 step of a single point from t to t + dt; dt may be negative.
+func advect_point(p: Vector2, t: float, dt: float) -> Vector2:
+	var half := dt * 0.5
+	var k1 := spatial(p, gust_at(t))
+	return p + spatial(p + k1 * half, gust_at(t + half)) * dt
+
+
 func gust_at(t: float) -> Vector2:
 	var g := Vector2.ZERO
 	for gust in gusts:

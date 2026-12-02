@@ -89,7 +89,7 @@ null bots fail, and does the score track legibility rather than noise?
   - `test_glyphs.gd`: 26 glyphs; template lengths match the catalog check values; every
     point inside [0, 4.3] × [0, 6.3].
   - `test_legibility.gd` (hand-computed): particles placed exactly on every sample of `H`
-    → C = 1, P = 1, score 1; the same shifted 30 px right → C = 0; half the samples
+    → C = 1, P = 1, score 1; smoke only in the region margin → C = 0, P = 0; half the samples
     covered and no stray → 0.5; on-letter particles plus an equal count of stray particles
     in the region → P = 0.5; no particles → 0; particles outside every region don't change
     the score; overlapping regions assign by nearest centre; window slot offsets in uniform

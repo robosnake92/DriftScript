@@ -1,0 +1,26 @@
+{
+  "id": "lvl_00_spike_steady",
+  "word": "HELLO",
+  "origin": [
+    650,
+    150
+  ],
+  "reveal": 36.0,
+  "window": 0.0,
+  "seed": 3,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": "full",
+  "sky": "sky_noon",
+  "wind": {
+    "base": [
+      15,
+      0
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

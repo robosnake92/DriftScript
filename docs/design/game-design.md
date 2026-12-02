@@ -282,3 +282,18 @@ Record each tuning change to `data/balance.tres` or a level file here, with its 
 data behind it (bot scores before and after). Starting values come from the design model
 (`.orch/model/`, 2026-12-01): solver 0.88-0.98 on steady, shear, thermal, gust and window
 prototypes; naive ≤ 0.17 under any wind; sloppy 0.63-0.93.
+
+### Phase 1 spike (2026-12-01)
+Bot scores on the five spike fixtures with the starting balance (no tuning needed; the
+pre-approved fallbacks were not used). Solver threshold 0.85; naive must stay below 0.45;
+sloppy and heuristic must reach 0.45 (heuristic excepted on `thermal`).
+
+| Fixture | Solver | Heuristic | Sloppy | Naive | Null | Random |
+|---|---|---|---|---|---|---|
+| `lvl_00_spike_steady` HELLO | 0.97 | 0.97 | 0.85 | 0.13 | 0.00 | 0.14 |
+| `lvl_00_spike_shear` FAIR | 0.94 | 0.94 | 0.77 | 0.10 | 0.00 | 0.21 |
+| `lvl_00_spike_thermal` RISE | 0.91 | 0.40 | 0.74 | 0.02 | 0.00 | 0.04 |
+| `lvl_00_spike_gust` GUSTY | 0.96 | 0.96 | 0.81 | 0.09 | 0.00 | 0.16 |
+| `lvl_00_spike_window` ENCORE | 0.94 | 0.94 | 0.90 | 0.25 | 0.00 | 0.17 |
+
+The first-order heuristic fails `thermal` as designed (the lens exists for that case).
