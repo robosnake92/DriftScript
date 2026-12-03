@@ -90,7 +90,7 @@ func _reaction(i: int) -> Vector2:
 	var t := _clock - _react_start
 	match _stars:
 		0:
-			return Vector2(0.25, 1.0)
+			return Vector2(0.25, 1.0) if _roll[i] < 0.25 else Vector2.ZERO
 		1:
 			return Vector2(-0.2, -absf(sin(t * 6.0 + _phase[i])) * 2.5) if _roll[i] < 0.34 else Vector2.ZERO
 		2:

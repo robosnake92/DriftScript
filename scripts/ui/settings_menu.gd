@@ -7,6 +7,7 @@ const MIN_DB := -40.0
 
 var _volume: HSlider
 var _fullscreen: CheckBox
+var _back: Button
 
 
 func _ready() -> void:
@@ -27,12 +28,12 @@ func _ready() -> void:
 	_fullscreen.position = Vector2(RECT.position.x + 40.0, RECT.position.y + 150.0)
 	_fullscreen.toggled.connect(_on_fullscreen)
 	add_child(_fullscreen)
-	var back := Button.new()
-	back.text = Strings.BACK
-	back.size = Vector2(160.0, 42.0)
-	back.position = Vector2(RECT.position.x + (RECT.size.x - 160.0) * 0.5, RECT.end.y - 62.0)
-	back.pressed.connect(func() -> void: closed.emit())
-	add_child(back)
+	_back = Button.new()
+	_back.text = Strings.BACK
+	_back.size = Vector2(160.0, 42.0)
+	_back.position = Vector2(RECT.position.x + (RECT.size.x - 160.0) * 0.5, RECT.end.y - 62.0)
+	_back.pressed.connect(func() -> void: closed.emit())
+	add_child(_back)
 	visible = false
 
 
@@ -40,6 +41,7 @@ func open() -> void:
 	_volume.set_value_no_signal(db_to_linear(GameFlow.master_volume_db))
 	_fullscreen.set_pressed_no_signal(GameFlow.fullscreen)
 	visible = true
+	_back.grab_focus()
 	queue_redraw()
 
 

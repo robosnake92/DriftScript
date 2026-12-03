@@ -46,6 +46,7 @@ func _build_views(level: LevelDef) -> void:
 	sky.setup(level.sky)
 	_wind_view = WindView.new()
 	add_child(_wind_view)
+	_wind_view.ink = UiStyle.sky_ink(level.sky)
 	_wind_view.setup(flow.sim.wind, level.wind, balance, level.seed_value)
 	_crowd_view = CrowdView.new()
 	add_child(_crowd_view)
@@ -61,6 +62,7 @@ func _build_views(level: LevelDef) -> void:
 	_plane_view = PlaneView.new()
 	add_child(_plane_view)
 	_overlay = ScoreOverlay.new()
+	_overlay.ink = UiStyle.sky_ink(level.sky)
 	add_child(_overlay)
 	_moment_strip = MomentStrip.new()
 	add_child(_moment_strip)
@@ -172,6 +174,7 @@ func _step(input: SimInput) -> void:
 				_stroking = false
 			SimEvent.Kind.UNDO:
 				_forecast_view.on_undo(flow.sim)
+				_remember_pose()
 				_smoke_armed = false
 				_stroking = false
 	_forecast_view.on_tick(flow.sim)
@@ -212,6 +215,7 @@ func _process(delta: float) -> void:
 	_plane_view.pose(_prev_pos.lerp(sim.plane.pos, alpha),
 		_prev_heading + angle_difference(_prev_heading, sim.plane.heading) * alpha)
 	_forecast_view.visible = flow.reveal_clock < 0.0
+	_plane_view.visible = flow.phase != FlightFlow.Phase.RESULT
 	if flow.phase != FlightFlow.Phase.RESULT:
 		_smoke_view.refresh(sim)
 	if flow.phase == FlightFlow.Phase.RESULT:
@@ -226,7 +230,9 @@ func _show_result(moment: int) -> void:
 	for report in result.moments:
 		scores.append(report.score)
 	var index := result.worst_moment() if moment < 0 else clampi(moment, 0, result.moments.size() - 1)
-	_moment_strip.show_moments(scores, index)
+	var thresholds := flow.level.stars if not flow.level.stars.is_empty() else balance.star_thresholds
+	_moment_strip.show_moments(scores, index, thresholds)
+	_overlay.thresholds = thresholds
 	_show_moment(index)
 	_result.show_result(result)
 	GameFlow.record_result(flow.level.id, result.stars)

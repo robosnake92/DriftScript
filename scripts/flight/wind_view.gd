@@ -34,6 +34,7 @@ var _time: float = 0.0
 var _running: bool = true
 # Menus draw only the drifting motes.
 var motes_only: bool = false
+var ink: Color = UiStyle.INK
 
 
 func setup(wind: WindField, def: LevelDef.WindDef, balance: Balance, seed_value: int) -> void:
@@ -120,7 +121,7 @@ func _draw_mote(i: int) -> void:
 
 
 func _draw_speed_label(at: Vector2, speed: float) -> void:
-	var colour := Color(UiStyle.INK, 0.7)
+	var colour := Color(ink, 0.7)
 	var direction := 1.0 if speed >= 0.0 else -1.0
 	var centre := at + Vector2(10.0, -5.0)
 	_arrow(centre, Vector2(direction, 0.0), 9.0, colour)
@@ -158,7 +159,7 @@ func _draw_thermal(th: LevelDef.ThermalDef) -> void:
 				draw_line(tip, tip + Vector2(-CHEVRON_SIZE, CHEVRON_SIZE), colour, 2.0, true)
 				draw_line(tip, tip + Vector2(CHEVRON_SIZE, CHEVRON_SIZE), colour, 2.0, true)
 			y -= CHEVRON_SPACING
-	var label_colour := Color(UiStyle.INK, 0.7)
+	var label_colour := Color(ink, 0.7)
 	var at := Vector2(th.x - 22.0, th.top - 8.0)
 	_arrow(at + Vector2(6.0, -5.0), Vector2.UP, 8.0, label_colour)
 	draw_string(UiStyle.ui(600), at + Vector2(18.0, 0.0), "%d" % roundi(th.lift),

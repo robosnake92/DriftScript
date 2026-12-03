@@ -98,7 +98,8 @@ Reactions per `game-design.md`. Simple: no limbs, no faces.
 
 ## Score overlay
 Samples as 3 px dots (`col_hit` / `col_gap`), stray smoke tinted `col_stray`, smoke outside all
-regions at 35% alpha. Under each letter: a 70×6 px score bar and two small lines of text.
+regions at 35% alpha. Under each letter: a 70×6 px score bar and two small lines of text (skipped
+where they would overlap another letter's slot, as on the top line of two-line words).
 Moment icons in window levels: five crowd glyphs with a score number each; the selected one is
 underlined.
 

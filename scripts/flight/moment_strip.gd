@@ -8,10 +8,12 @@ const TOP := 470.0
 
 var _scores := PackedFloat32Array()
 var _index: int = 0
+var _thresholds := PackedFloat32Array([0.45, 0.65, 0.80])
 
 
-func show_moments(scores: PackedFloat32Array, index: int) -> void:
+func show_moments(scores: PackedFloat32Array, index: int, thresholds: PackedFloat32Array) -> void:
 	_scores = scores
+	_thresholds = thresholds
 	_index = index
 	visible = scores.size() > 1
 	queue_redraw()
@@ -40,7 +42,7 @@ func step(direction: int) -> void:
 
 func _cell_rect(i: int) -> Rect2:
 	var total := _scores.size() * CELL.x + (_scores.size() - 1) * GAP
-	return Rect2(Vector2((1280.0 - total) * 0.5 + i * (CELL.x + GAP), TOP), CELL)
+	return Rect2(Vector2((get_viewport_rect().size.x - total) * 0.5 + i * (CELL.x + GAP), TOP), CELL)
 
 
 func _input(event: InputEvent) -> void:
@@ -60,7 +62,7 @@ func _draw() -> void:
 		var rect := _cell_rect(i)
 		UiStyle.draw_card(self, rect, 100.0)
 		var score := _scores[i]
-		var colour := UiStyle.HIT if score >= 0.65 else (UiStyle.STAR if score >= 0.45 else UiStyle.GAP)
+		var colour := UiStyle.HIT if score >= _thresholds[1] else (UiStyle.STAR if score >= _thresholds[0] else UiStyle.GAP)
 		var head := rect.position + Vector2(20.0, 20.0)
 		draw_circle(head, 5.0, colour)
 		draw_rect(Rect2(head + Vector2(-5.0, 8.0), Vector2(10.0, 12.0)), colour)

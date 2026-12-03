@@ -91,3 +91,12 @@ pipeline game), plus what was checked here.
   Save as `assets/fonts/Caveat-Variable.ttf`, `assets/fonts/Nunito-Variable.ttf`,
   `assets/fonts/OFL-Caveat.txt`, `assets/fonts/OFL-Nunito.txt`.
 - Nothing else: no third-party assets, addons or plugins. Export templates are installed.
+
+## Exported binary in the sandbox
+The sandbox has no X11, so the exported binary logs `ERROR: X11 Display is not available`
+before falling back to Wayland; that line fails the "no `ERROR:` lines" smoke test. Pass
+`--display-driver wayland` to the exported binary for smoke test 1.
+Run the exported binary through the wrapper (`GODOT_BINARY=$PWD/export/linux/drift_script.x86_64
+godot --audio-driver Dummy --display-driver wayland ...`). Launched directly from a shell with
+output redirected, it hung while loading the sky shader in three of three runs on 2026-12-03;
+the same command through the wrapper exited 0 every time.

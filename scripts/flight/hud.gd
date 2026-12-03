@@ -4,7 +4,6 @@ const WORD_POS := Vector2(28.0, 28.0)
 const COUNTDOWN_RIGHT := 1252.0
 const STRIP := Rect2(340.0, 16.0, 600.0, 18.0)
 const LENS_BAR := Rect2(1140.0, 566.0, 120.0, 8.0)
-const DARK_SKY_LUMINANCE := 0.5
 const GUST_FILL := Color(0x4A / 255.0, 0x5A / 255.0, 0x78 / 255.0, 0.55)
 const BUMP_STEPS := 24
 
@@ -14,8 +13,7 @@ var _ink: Color = UiStyle.INK
 
 func setup(flow: FlightFlow) -> void:
 	_flow = flow
-	_ink = UiStyle.PAPER if Skies.colors(flow.level.sky)[0].get_luminance() < DARK_SKY_LUMINANCE \
-		else UiStyle.INK
+	_ink = UiStyle.sky_ink(flow.level.sky)
 	queue_redraw()
 
 

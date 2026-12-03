@@ -24,6 +24,8 @@ class DrawSet extends RefCounted:
 		return out
 
 
+var ink: Color = UiStyle.INK
+var thresholds := PackedFloat32Array([0.45, 0.65, 0.80])
 var _layout: WordLayout
 var _report: Legibility.MomentReport
 var _set: DrawSet
@@ -75,11 +77,15 @@ func _draw() -> void:
 
 func _draw_letter_score(letter: Legibility.LetterReport) -> void:
 	var origin := letter.slot_box.position + Vector2(0.0, letter.slot_box.size.y) + BAR_OFFSET
-	draw_rect(Rect2(origin, BAR_SIZE), Color(UiStyle.INK, 0.2))
-	var fill := UiStyle.HIT if letter.score >= 0.65 else (UiStyle.STAR if letter.score >= 0.45 else UiStyle.GAP)
+	draw_rect(Rect2(origin, BAR_SIZE), Color(ink, 0.2))
+	var fill := UiStyle.HIT if letter.score >= thresholds[1] else (UiStyle.STAR if letter.score >= thresholds[0] else UiStyle.GAP)
 	draw_rect(Rect2(origin, Vector2(BAR_SIZE.x * clampf(letter.score, 0.0, 1.0), BAR_SIZE.y)), fill)
+	var captions := Rect2(origin + Vector2(0.0, 12.0), Vector2(BAR_SIZE.x + 10.0, 30.0))
+	for other in _report.letters:
+		if other != letter and other.slot_box.intersects(captions):
+			return
 	var font := UiStyle.ui(600)
-	var color := Color(UiStyle.INK, 0.85)
+	var color := Color(ink, 0.85)
 	draw_string(font, origin + Vector2(0.0, 22.0), Strings.COVERED % roundi(letter.coverage * 100.0),
 		HORIZONTAL_ALIGNMENT_LEFT, -1.0, 12, color)
 	draw_string(font, origin + Vector2(0.0, 35.0), Strings.ON_LETTER % roundi(letter.precision * 100.0),

@@ -9,11 +9,17 @@ const GAP := Color("#D9534F")
 const STRAY := Color("#F08A6C")
 const STAR := Color("#F2C14E")
 
+const DARK_SKY_LUMINANCE := 0.5
 const HAND_PATH := "res://assets/fonts/Caveat-Variable.ttf"
 const UI_PATH := "res://assets/fonts/Nunito-Variable.ttf"
 
 static var _fonts: Dictionary = {}
 static var _theme: Theme
+
+
+# Ink colour that reads on the named sky: paper on dusk and night, ink otherwise.
+static func sky_ink(sky: String) -> Color:
+	return PAPER if Skies.colors(sky)[0].get_luminance() < DARK_SKY_LUMINANCE else INK
 
 
 static func hand(weight: int = 600) -> Font:

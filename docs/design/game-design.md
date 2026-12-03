@@ -171,7 +171,7 @@ After the reveal the sky freezes at the displayed moment and draws exactly what 
 - every sample as a dot: **green** if covered, **red** if a gap;
 - particles within tolerance in normal smoke colour; particles in a region but off-letter
   tinted **coral** ("stray smoke"); smoke outside all regions dimmed;
-- under each letter: its score bar and `C` and `P` as "covered 92% · on-letter 88%";
+- under each letter: its score bar and `C` and `P` as "covered 92% · on-letter 88%" (on two-line words the captions are skipped for a letter whose caption box would overlap another slot, so they never cover the line below);
 - the legibility, stars, and the line for the result (`str_result_*`).
 In a window level, a row of 5 crowd icons shows each moment's score; `moment_prev` /
 `moment_next` cycle the displayed moment. The overlay opens on the worst moment.
