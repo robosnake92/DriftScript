@@ -6,6 +6,10 @@ const SHADOW_OFFSET := Vector2(1.5, 2.0)
 const DIAMETER_PER_RADIUS := 2.6
 const FLOATS_PER_INSTANCE := 12
 const TEXTURE_SIZE := 64
+const STRAY_COLOR := Color("#F08A6C")
+const OUTSIDE_ALPHA := 0.35
+
+enum Tint { NORMAL, STRAY, OUTSIDE }
 
 var _smoke_mm: MultiMesh
 var _shadow_mm: MultiMesh
@@ -32,26 +36,40 @@ func refresh(sim: FlightSim) -> void:
 	if sim.tick == _drawn_tick and sim.smoke.count() == _drawn_count:
 		return
 	_drawn_tick = sim.tick
-	var smoke := sim.smoke
-	var n := smoke.count()
+	draw_snapshot(sim.smoke.positions, sim.smoke.emit_times, sim.time(), sim.balance)
+
+
+# Draws a particle snapshot at time `now`. `tints` holds one Tint per particle, or is empty.
+func draw_snapshot(positions: PackedVector2Array, times: PackedFloat32Array, now: float,
+		bal: Balance, tints: PackedByteArray = PackedByteArray()) -> void:
+	var n := positions.size()
 	_drawn_count = n
-	var now := sim.time()
-	var bal := sim.balance
 	var fade_span := maxf(bal.smoke_fade_s, 0.001)
-	var positions := smoke.positions
-	var times := smoke.emit_times
 	for i in n:
 		var age := now - times[i]
 		var d := (bal.smoke_r0 + bal.smoke_growth * age) * DIAMETER_PER_RADIUS
 		var alpha := lerpf(1.0, bal.smoke_alpha_min, clampf(age / fade_span, 0.0, 1.0))
+		var color := SMOKE_COLOR
+		var tint := tints[i] if not tints.is_empty() else Tint.NORMAL
+		if tint == Tint.STRAY:
+			color = STRAY_COLOR
+		elif tint == Tint.OUTSIDE:
+			alpha *= OUTSIDE_ALPHA
 		var p := positions[i]
 		var o := i * FLOATS_PER_INSTANCE
-		_write_instance(_smoke_buffer, o, p, d, Color(SMOKE_COLOR, alpha))
+		_write_instance(_smoke_buffer, o, p, d, Color(color, alpha))
 		_write_instance(_shadow_buffer, o, p + SHADOW_OFFSET, d, Color(SHADOW_COLOR, SHADOW_COLOR.a * alpha))
 	_smoke_mm.buffer = _smoke_buffer
 	_shadow_mm.buffer = _shadow_buffer
 	_smoke_mm.visible_instance_count = n
 	_shadow_mm.visible_instance_count = n
+
+
+func clear() -> void:
+	_drawn_tick = -1
+	_drawn_count = -1
+	_smoke_mm.visible_instance_count = 0
+	_shadow_mm.visible_instance_count = 0
 
 
 static func _write_instance(buf: PackedFloat32Array, o: int, p: Vector2, d: float, c: Color) -> void:

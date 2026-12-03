@@ -54,7 +54,8 @@ scripts/
     null_bot.gd, random_bot.gd
     bot_runner.gd             # BotRunner.run(level_id, bot_id) -> report Dictionary
   flight/
-    flight_scene.gd           # owns FlightSim; mouse → SimInput; steps at 30 Hz; routes events
+    flight_scene.gd           # owns FlightFlow; mouse → SimInput; steps at 30 Hz; routes events
+    flight_flow.gd            # FlightFlow: node-free attempt phases (briefing, flying, reveal, result), fades
     sky_view.gd               # gradient (shader), haze, ground strip
     wind_view.gd              # motes, shear bands + labels, thermal columns
     smoke_view.gd             # two MultiMeshInstance2D (shadow, smoke) from SmokeField arrays
@@ -64,7 +65,7 @@ scripts/
     crowd_view.gd             # crowd dots and reactions
     hud.gd                    # word, gust strip, countdown, lens bar
     briefing_card.gd          # pre-flight card
-    score_overlay.gd          # draws a LegibilityReport exactly
+    score_overlay.gd          # draws a MomentReport exactly (DrawSet: green, red, coral, dimmed)
     result_panel.gd           # stars, result line, Next / Retry / Level select
   ui/
     ui_style.gd               # UiStyle: palette, fonts, shared Theme built in code
