@@ -30,6 +30,7 @@ func test_lowercase_word_is_an_error() -> void:
 	d["word"] = "A1"
 	check(not LevelLoader.parse_dict(d, _balance).ok(), "digit")
 	d["word"] = "SEE YOU|NEXT YEAR"
+	d["origin"] = [150, 90]
 	check(LevelLoader.parse_dict(d, _balance).ok(), "spaces and line breaks are fine")
 
 
@@ -60,3 +61,43 @@ func test_bad_fields_are_errors() -> void:
 	d = _fixture_dict()
 	d["origin"] = [1]
 	check(not LevelLoader.parse_dict(d, _balance).ok(), "bad origin")
+
+
+func _window_dict() -> Dictionary:
+	var json := JSON.new()
+	json.parse(FileAccess.get_file_as_string("res://data/levels/lvl_00_spike_window.json"))
+	return json.data
+
+
+func test_window_fixture_passes_the_static_rules() -> void:
+	var r := LevelLoader.parse_dict(_window_dict(), _balance)
+	check(r.ok(), "window fixture errors: %s" % [r.errors])
+
+
+func test_window_breaking_the_deformation_budget_is_an_error() -> void:
+	var d := _window_dict()
+	d["wind"] = {"shear": [[150, 20], [450, -20]]}
+	var r := LevelLoader.parse_dict(d, _balance)
+	check(not r.ok(), "steep shear over a window")
+	check(" ".join(r.errors).contains("deformation"), "error names the deformation budget")
+	d["window"] = 0.0
+	check(LevelLoader.parse_dict(d, _balance).ok(), "the budget only applies to windows")
+
+
+func test_frame_outside_the_sky_is_an_error() -> void:
+	for origin in [[10, 160], [470, 20], [1000, 160], [470, 500]]:
+		var d := _window_dict()
+		d["origin"] = origin
+		var r := LevelLoader.parse_dict(d, _balance)
+		check(not r.ok(), "origin %s" % [origin])
+		check(" ".join(r.errors).contains("frame"), "error names the frame for %s" % [origin])
+
+
+func test_missing_or_long_framing_string_is_an_error() -> void:
+	var d := _window_dict()
+	d["id"] = "lvl_77_nothing"
+	var r := LevelLoader.parse_dict(d, _balance)
+	check(not r.ok(), "no framing string for level 77")
+	check(" ".join(r.errors).contains("framing"), "error names the framing string")
+	for number in Strings.FRAME:
+		check(Strings.frame(number).length() <= LevelLoader.MAX_FRAMING_CHARS, "framing line %s fits" % number)

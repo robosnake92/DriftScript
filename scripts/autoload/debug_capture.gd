@@ -8,6 +8,7 @@ var _target_frames := DEFAULT_FRAMES
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	if not _args.has("capture"):
 		set_process(false)
 		return

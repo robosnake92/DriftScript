@@ -36,7 +36,7 @@ func test_forecast_marker_updates_at_ten_hertz() -> void:
 	var view := ForecastView.new()
 	for i in 30:
 		sim.step(SimInput.make(Vector2(600, 300), false))
-		view.on_tick(sim, false)
+		view.on_tick(sim)
 	check(view.update_count >= 10, "%d marker updates in one second" % view.update_count)
 	view.free()
 

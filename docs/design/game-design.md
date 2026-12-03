@@ -120,7 +120,7 @@ level loader). This keeps every target reachable.
 - **Shear bands:** tinted bands between knots, with a label at the left edge: an arrow and
   the speed (`→ 18`). Speeds are shown in px/s, labelled "kn" (flavour only; 1 "kn" = 1 px/s).
 - **Thermals:** a soft vertical column with rising chevrons; lift shown as `↑ 25`.
-- **Gust strip:** a timeline along the top from now to the reveal. Each gust is a bump at its
+- **Gust strip:** a timeline along the top from take-off to the reveal, with a moving playhead. Each gust is a bump at its
   time with an arrow for its direction and strength. A gust is visible from take-off, so the
   player can plan for it.
 - **Reveal countdown:** large, always on screen.

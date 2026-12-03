@@ -18,6 +18,16 @@ const LEGIBILITY := "Legibility %d%%"
 const LEVEL_NUMBER := "Level %d"
 const WIND_SUMMARY := "Wind: %s"
 const WIND_NONE := "calm"
+const PAUSED := "Paused"
+const RESUME := "Resume"
+const RESTART := "Restart"
+const SETTINGS := "Settings"
+const QUIT_TO_TITLE := "Quit to title"
+const BACK := "Back"
+const VOLUME := "Master volume"
+const FULLSCREEN := "Fullscreen"
+const LENS_BAR := "lens"
+const WIND_SPEED := "%d kn"
 
 const RESULT := [
 	"The crowd squints.",

@@ -35,7 +35,7 @@ The 40 px between airspace and ground (560-600) is a soft horizon haze.
 | `col_marker` | `#F2A541` | Forecast marker, forecast trail, lens bar |
 | `col_band_east` | `#FFFFFF` at alpha 0.07 | Shear bands blowing east (alternate with west) |
 | `col_band_west` | `#2E3440` at alpha 0.05 | Shear bands blowing west |
-| `col_thermal` | `#FFE3B0` at alpha 0.12 | Thermal columns and chevrons (chevrons alpha 0.35) |
+| `col_thermal` | `#FFE3B0` at alpha 0.18 | Thermal columns and chevrons (chevrons alpha 0.7; lower values vanish on the pastel sky) |
 | `col_mote` | `#FFFFFF` at alpha 0.45 | Wind motes |
 | `col_hit` | `#4CA86B` | Covered samples on the overlay |
 | `col_gap` | `#D9534F` | Gap samples on the overlay |
@@ -65,14 +65,14 @@ The moment the word forms is the game's reward (pillar 5). Rules:
 ## Wind readability
 - **Motes:** 220 small dots (radius 1.5) spread over the airspace, advected by the same wind
   function at render rate, respawned at a random airspace position (view-only RNG) when they
-  leave the airspace or reach 6 s age. Each draws a 6 px tail along its velocity.
+  leave the airspace or reach 6 s age. Each draws a tail along its velocity, 0.5 s of travel long (up to 22 px), so a still frame shows which band is faster.
 - **Shear bands:** between consecutive knots with different `u`, draw nothing; for each
   constant-`u` region draw a full-width band tinted east/west, with a label at x 28: an arrow
   (→ / ←) and `abs(u)` rounded, in `font_ui` 15 px, `col_ink` alpha 0.7. Base-only levels draw
   one label at the top-left.
 - **Thermals:** a vertical soft column (width 2σ) in `col_thermal`, chevrons (^) rising at the
   lift speed, label `↑ <lift>` at the column top.
-- **Gust strip:** in the HUD, a 600×18 px strip, left = now, right = last reveal moment.
+- **Gust strip:** in the HUD, a 600×18 px strip, left = take-off, right = last reveal moment, so gusts keep their place while the playhead moves along it.
   Gusts are bumps whose height is the gust strength; the arrow inside shows direction. Reveal
   moments are small ticks with a crowd glyph. A playhead shows now.
 

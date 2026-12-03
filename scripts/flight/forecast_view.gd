@@ -12,7 +12,6 @@ const FOLLOW_RATE := 25.0
 var update_count: int = 0
 var marker := Vector2.ZERO
 var marker_on: bool = false
-var force_lens: bool = false
 
 var _shown := Vector2.ZERO
 var _trail: Array[PackedVector2Array] = []
@@ -35,14 +34,26 @@ func reset() -> void:
 	queue_redraw()
 
 
+# Drops the trail of the stroke the sim just rewound.
+func on_undo(sim: FlightSim) -> void:
+	if not _trail.is_empty():
+		_trail.pop_back()
+	_last_count = sim.smoke.count()
+	_was_emitting = false
+	_was_on = false
+	_tail_points.clear()
+	_tail_times.clear()
+	queue_redraw()
+
+
 # Called once per sim tick, after the step.
-func on_tick(sim: FlightSim, lens_held: bool) -> void:
+func on_tick(sim: FlightSim) -> void:
 	var level := sim.level
 	var live := sim.outcome == FlightSim.Outcome.RUNNING and sim.tick < sim.moment_ticks[0]
 	var emitting := sim.smoke.count() > _last_count
 	_last_count = sim.smoke.count()
-	var held := (lens_held or force_lens) and not level.lens_full and level.lens_seconds > 0.0
-	marker_on = live and (level.lens_full or held or force_lens)
+	var held := sim.lens_active
+	marker_on = live and (level.lens_full or held)
 	if not live:
 		_was_emitting = false
 		return

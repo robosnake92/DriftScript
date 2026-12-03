@@ -1,6 +1,8 @@
 class_name LevelLoader extends RefCounted
 
 const LEVEL_DIR := "res://data/levels/"
+const FRAME_BOUNDS := Rect2(40.0, 60.0, 1200.0, 480.0)
+const MAX_FRAMING_CHARS := 70
 
 class Result extends RefCounted:
 	var level: LevelDef
@@ -87,6 +89,9 @@ static func parse_dict(d: Dictionary, balance: Balance = null) -> Result:
 	lv.wind = _parse_wind(d.get("wind", {}), r.errors)
 	if r.errors.is_empty():
 		_check_wind_cap(lv, balance, r.errors)
+		_check_frame(lv, balance, r.errors)
+		_check_window_deformation(lv, balance, r.errors)
+		_check_framing_string(lv, r.errors)
 	return r
 
 
@@ -200,3 +205,41 @@ static func _check_wind_cap(lv: LevelDef, balance: Balance, errors: PackedString
 		t += 1.0
 	if worst > balance.wind_cap:
 		errors.append("wind speed %.1f exceeds the cap %.1f" % [worst, balance.wind_cap])
+
+
+# Every slot box must lie inside the readable part of the sky at the first reveal moment.
+static func _check_frame(lv: LevelDef, balance: Balance, errors: PackedStringArray) -> void:
+	var layout := WordLayout.new(lv, balance)
+	for slot in layout.slots:
+		if not FRAME_BOUNDS.encloses(slot.box):
+			errors.append("slot '%s' at %s lies outside the frame bounds" % [slot.ch, slot.box.position])
+			return
+
+
+# During a reveal window the horizontal wind may differ by at most `window_deform_cap` between
+# the top and the bottom of any slot, or the word shears apart faster than it can be read.
+static func _check_window_deformation(lv: LevelDef, balance: Balance, errors: PackedStringArray) -> void:
+	if lv.window <= 0.0:
+		return
+	var field := WindField.new(lv.wind, balance)
+	var layout := WordLayout.new(lv, balance)
+	var worst := 0.0
+	var t := lv.reveal
+	while t <= lv.end_time() + 0.001:
+		for slot in layout.slots:
+			var x := slot.centre.x
+			var top := field.at(Vector2(x, slot.box.position.y), t).x
+			var bottom := field.at(Vector2(x, slot.box.end.y), t).x
+			worst = maxf(worst, absf(top - bottom))
+		t += 0.5
+	if worst > balance.window_deform_cap:
+		errors.append("window deformation %.1f px/s exceeds the budget %.1f" % [worst, balance.window_deform_cap])
+
+
+static func _check_framing_string(lv: LevelDef, errors: PackedStringArray) -> void:
+	var line := Strings.frame(lv.level_number())
+	if line.is_empty():
+		errors.append("no framing string for level %s" % lv.level_number())
+	elif line.length() > MAX_FRAMING_CHARS:
+		errors.append("framing string for level %s is %d characters (max %d)" % [
+			lv.level_number(), line.length(), MAX_FRAMING_CHARS])

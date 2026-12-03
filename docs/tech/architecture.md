@@ -61,6 +61,7 @@ scripts/
     smoke_view.gd             # two MultiMeshInstance2D (shadow, smoke) from SmokeField arrays
     plane_view.gd             # plane, prop, ground shadow (interpolated)
     frame_view.gd             # reading-frame boxes, ghost letters, window drift arrows
+    moment_strip.gd           # window levels: one score card per reveal moment on the result screen
     forecast_view.gd          # marker, tutorial trail, lens tail
     crowd_view.gd             # crowd dots and reactions
     hud.gd                    # word, gust strip, countdown, lens bar
@@ -214,7 +215,7 @@ Gameplay code never uses literals for these. Tests may build a `Balance` with ov
   `PackedVector2Array`, emit times in a `PackedFloat32Array`. `WindField` precomputes a
   shear lookup table at 1 px in y and evaluates gusts once per call time (cache keyed on t).
 - **Emission:** after advection, so a new particle starts exactly at the plane.
-- **Snapshots:** on a smoke-off → smoke-on transition, before emitting, push
+- **Snapshots:** on a smoke-off → smoke-on transition, at the start of the step (before the plane moves or the smoke advects), push
   `{tick, plane, positions.duplicate(), emit_times.duplicate()}`. Undo pops and restores;
   lens budget is left as is. Undo is ignored after the first reveal moment.
 - **Reveal moments:** `Reveal.moments(level, balance)` → sorted floats. On the tick where
@@ -308,8 +309,8 @@ within 2 px of the actual particle at the first moment.
         [--moment N] [--progress N] [--frames N]
   ```
   `--level` + `--bot` fast-forwards the sim headlessly inside the scene to `--at` (or to the
-  outcome for `--screen result`), then stops stepping and renders. `--lens` forces the
-  lens view. `--moment N` selects the overlay moment. `--progress N` marks the first N
+  outcome for `--screen result`), then stops stepping and renders. `--lens` holds the real
+  lens for the last 1.5 s before `--at`. `--moment N` selects the overlay moment. `--progress N` marks the first N
   levels passed with 3★. Capture runs never write progress or settings. The PNG is written
   after 30 rendered frames from a node's `_process`. Claude views every PNG with Read.
 - **Bot report:** `godot --headless --audio-driver Dummy -s scripts/tools/bot_report.gd`
