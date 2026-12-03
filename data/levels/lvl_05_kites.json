@@ -1,0 +1,40 @@
+{
+  "id": "lvl_05_kites",
+  "word": "KITES",
+  "origin": [
+    620,
+    190
+  ],
+  "reveal": 42.0,
+  "window": 0.0,
+  "seed": 5,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 4.0,
+  "sky": "sky_afternoon",
+  "wind": {
+    "shear": [
+      [
+        140,
+        -8
+      ],
+      [
+        220,
+        14
+      ],
+      [
+        380,
+        14
+      ],
+      [
+        440,
+        -6
+      ]
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

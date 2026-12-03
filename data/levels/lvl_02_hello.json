@@ -1,0 +1,26 @@
+{
+  "id": "lvl_02_hello",
+  "word": "HELLO",
+  "origin": [
+    650,
+    150
+  ],
+  "reveal": 36.0,
+  "window": 0.0,
+  "seed": 2,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": "full",
+  "sky": "sky_morning",
+  "wind": {
+    "base": [
+      15,
+      0
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

@@ -1,0 +1,26 @@
+{
+  "id": "lvl_03_wave",
+  "word": "WAVE",
+  "origin": [
+    660,
+    280
+  ],
+  "reveal": 32.0,
+  "window": 0.0,
+  "seed": 3,
+  "start": [
+    60,
+    200
+  ],
+  "start_heading_deg": 0,
+  "lens": "full",
+  "sky": "sky_noon",
+  "wind": {
+    "base": [
+      10,
+      5
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

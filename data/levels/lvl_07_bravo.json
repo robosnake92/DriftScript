@@ -1,0 +1,36 @@
+{
+  "id": "lvl_07_bravo",
+  "word": "BRAVO",
+  "origin": [
+    680,
+    230
+  ],
+  "reveal": 46.0,
+  "window": 0.0,
+  "seed": 7,
+  "start": [
+    60,
+    200
+  ],
+  "start_heading_deg": 0,
+  "lens": 4.0,
+  "sky": "sky_golden",
+  "wind": {
+    "base": [
+      0,
+      4
+    ],
+    "shear": [
+      [
+        150,
+        16
+      ],
+      [
+        350,
+        -4
+      ]
+    ]
+  },
+  "stars": null,
+  "first_order": false
+}

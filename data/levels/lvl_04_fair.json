@@ -1,0 +1,32 @@
+{
+  "id": "lvl_04_fair",
+  "word": "FAIR",
+  "origin": [
+    650,
+    170
+  ],
+  "reveal": 34.0,
+  "window": 0.0,
+  "seed": 4,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 4.0,
+  "sky": "sky_noon",
+  "wind": {
+    "shear": [
+      [
+        200,
+        18
+      ],
+      [
+        300,
+        6
+      ]
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

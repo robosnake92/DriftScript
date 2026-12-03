@@ -1,0 +1,35 @@
+{
+  "id": "lvl_08_rise",
+  "word": "RISE",
+  "origin": [
+    650,
+    200
+  ],
+  "reveal": 36.0,
+  "window": 0.0,
+  "seed": 8,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 3.0,
+  "sky": "sky_noon",
+  "wind": {
+    "base": [
+      12,
+      0
+    ],
+    "thermals": [
+      {
+        "x": 700,
+        "sigma": 60,
+        "lift": 25,
+        "top": 80,
+        "bottom": 560
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": false
+}

@@ -1,0 +1,40 @@
+{
+  "id": "lvl_06_picnic",
+  "word": "PICNIC",
+  "origin": [
+    500,
+    200
+  ],
+  "reveal": 46.0,
+  "window": 0.0,
+  "seed": 6,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 4.0,
+  "sky": "sky_afternoon",
+  "wind": {
+    "shear": [
+      [
+        120,
+        15
+      ],
+      [
+        260,
+        5
+      ],
+      [
+        400,
+        5
+      ],
+      [
+        470,
+        12
+      ]
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

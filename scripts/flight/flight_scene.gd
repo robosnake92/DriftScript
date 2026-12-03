@@ -8,6 +8,7 @@ var balance: Balance
 var _args := CliArgs.current()
 var _frozen := false
 var _smoke_armed := false
+var _stroking := false
 var _shown_phase := FlightFlow.Phase.BRIEFING
 var _prev_pos := Vector2.ZERO
 var _prev_heading := 0.0
@@ -101,6 +102,7 @@ func _open_pause() -> void:
 	if flow.phase != FlightFlow.Phase.FLYING:
 		return
 	get_tree().paused = true
+	Sfx.stop_loops()
 	_pause.open()
 
 
@@ -116,6 +118,7 @@ func _leave() -> void:
 
 
 func _exit_tree() -> void:
+	Sfx.stop_loops()
 	if get_tree() != null:
 		get_tree().paused = false
 
@@ -129,6 +132,7 @@ func _take_off() -> void:
 func _restart() -> void:
 	flow.restart()
 	_smoke_armed = false
+	_stroking = false
 	_briefing.visible = false
 	_result.hide_result()
 	_overlay.hide_overlay()
@@ -161,9 +165,15 @@ func _step(input: SimInput) -> void:
 	_remember_pose()
 	var events := flow.step(input)
 	for event in events:
-		if event.kind == SimEvent.Kind.UNDO:
-			_forecast_view.on_undo(flow.sim)
-			_smoke_armed = false
+		match event.kind:
+			SimEvent.Kind.STROKE_START:
+				_stroking = true
+			SimEvent.Kind.STROKE_END:
+				_stroking = false
+			SimEvent.Kind.UNDO:
+				_forecast_view.on_undo(flow.sim)
+				_smoke_armed = false
+				_stroking = false
 	_forecast_view.on_tick(flow.sim)
 	for event in events:
 		if event.kind == SimEvent.Kind.REVEAL_MOMENT:
@@ -191,6 +201,9 @@ func _process(delta: float) -> void:
 			_show_result(int(_args.get("moment", -1)))
 	_frame_view.set_alpha(flow.frame_alpha() if flow.phase != FlightFlow.Phase.RESULT else 0.0)
 	var flying := flow.phase == FlightFlow.Phase.FLYING
+	var airborne := flying and not get_tree().paused and not _frozen
+	Sfx.set_loop("sfx_engine_loop", airborne)
+	Sfx.set_loop("sfx_smoke_loop", airborne and _stroking)
 	var alpha := Engine.get_physics_interpolation_fraction() if flying and not _frozen else 1.0
 	var sim := flow.sim
 	var animate := flow.phase == FlightFlow.Phase.BRIEFING or flow.phase == FlightFlow.Phase.FLYING

@@ -1,0 +1,26 @@
+{
+  "id": "lvl_01_sky",
+  "word": "SKY",
+  "origin": [
+    720,
+    140
+  ],
+  "reveal": 26.0,
+  "window": 0.0,
+  "seed": 1,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": "full",
+  "sky": "sky_morning",
+  "wind": {
+    "base": [
+      12,
+      0
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}
