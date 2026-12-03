@@ -44,16 +44,17 @@ bottom)`; gusts `(t0, dur, u, v)`. Lens: `full` or seconds. *FO* = first-order (
 | 8 | `lvl_08_rise` | RISE | 36 | 0 | (650,200) | (60,300) | base (12,0) + thermal (700,60,25,80,560) | 3 | no | .96 / .41 / .75 / .03 |
 | 9 | `lvl_09_float` | FLOAT | 42 | 0 | (620,220) | (60,300) | base (10,0) + thermals (500,50,22,60,560), (950,60,18,60,560) | 3 | no | .93 / .24 / .82 / .01 |
 | 10 | `lvl_10_gusty` | GUSTY | 40 | 0 | (650,150) | (60,300) | base (10,0) + gusts (8,4,30,0), (18,3,−20,8), (27,4,25,−6) | 3 | yes | .96 / .96 / .90 / .17 |
-| 11 | `lvl_11_summer` | SUMMER | 48 | 0 | (600,180) | (60,300) | shear [(150,14),(350,6)] + thermal (800,60,18,60,560) + gusts (12,4,20,0), (30,3,−15,0) | 3 | no | .91 / .55 / .92 / .08 |
+| 11 | `lvl_11_summer` | SUMMER | 48 | 0 | (600,180) | (60,300) | shear [(150,12),(350,5)] + thermal (800,60,14,60,560) + gusts (12,4,20,0), (30,3,−15,0) | 3 | no | .91 / .55 / .92 / .08 |
 | 12 | `lvl_12_encore` | ENCORE | 44 | 6 | (470,160) | (60,300) | base (8,0) + shear [(150,3),(450,−3)] | 2 | yes | .89 / .89 / .85 / .22 |
-| 13 | `lvl_13_hooray` | HOORAY | 46 | 6 | (420,170) | (60,300) | base (6,0) + shear [(150,3),(450,−3)] + gusts (10,4,20,0), (26,4,−15,5) | 2 | yes | .92 / .93 / .75 / .27 |
-| 14 | `lvl_14_thanks` | THANKS | 46 | 6 | (520,170) | (60,300) | base (10,0) + shear [(150,2),(450,−2)] + thermal (1050,60,10,60,560) | 2 | no | .93 / .68 / .88 / .12 |
-| 15 | `lvl_15_finale` | SEE YOU\|NEXT YEAR | 92 | 4 | (150,90) | (1220,300), heading west | base (−6,0) + shear [(100,2),(500,−2)] + gusts (20,4,−15,0), (50,4,12,0) | 2 | yes | .89 / .89 / .85 / .23 (at T 88) |
+| 13 | `lvl_13_hooray` | HOORAY | 46 | 6 | (440,170) | (60,300) | base (6,0) + shear [(150,3),(450,−3)] + gusts (10,4,20,0), (26,4,−15,5) | 2 | yes | .92 / .93 / .75 / .27 |
+| 14 | `lvl_14_thanks` | THANKS | 46 | 6 | (570,170) | (60,300) | base (10,0) + shear [(150,2),(450,−2)] + thermal (1050,60,10,60,560) | 2 | no | .93 / .68 / .88 / .12 |
+| 15 | `lvl_15_finale` | SEE YOU\|NEXT YEAR | 96 | 4 | (150,90) | (1220,300), heading west | base (−6,0) + shear [(100,2),(500,−2)] + gusts (20,4,−15,0), (50,4,12,0) | 2 | yes | .96 / .97 / .93 / .17 |
 
 Notes from the model, for the builder:
+- HOORAY (x 440) and THANKS (x 570) origins moved right in the build for rule 6; SUMMER's top shear speed and thermal lift were lowered (see the GDD balance notes).
 - BRAVO and SUMMER origins were moved right (BRAVO +60 px; SUMMER to x 600, capped by rule 10) after their solver plans left
   the airspace (x −46, −24); re-check rule 6 first on these two.
-- The finale ran out of writing time at T 88 (rule 7), hence T 92. Line 2 sits 160 px below
+- The finale ran out of writing time at T 88 (rule 7), and again at T 92 in the build (last smoke 91.7 s), hence T 96. Line 2 sits 160 px below
   line 1. The wind blows west so left-to-right writing stays inside the airspace.
 - PICNIC is the tightest solver margin (.86). Its lever is the top band speed.
 - Gusts are explicit here for reproducibility. Levels 10, 11, 13 and 15 may switch to the
@@ -91,11 +92,11 @@ first attempt. Menus and briefing cards are excluded (an efficient player clicks
 | 1-3 | 26, 36, 32 | 94 |
 | 4-7 | 34, 42, 46, 46 | 168 |
 | 8-11 | 36, 42, 40, 48 | 166 |
-| 12-15 | 50, 52, 52, 96 | 250 |
-| **Total** | | **678 s** |
+| 12-15 | 50, 52, 52, 100 | 254 |
+| **Total** | | **682 s** |
 
-Gate: `bot_seconds × 1.5 ≥ 0.75 × 15 min = 675 s` → needs `bot_seconds ≥ 450`. Planned 678
-gives 1017 s, 151% of the gate (113% of the 15-minute target). Human estimate: 1.8 attempts
+Gate: `bot_seconds × 1.5 ≥ 0.75 × 15 min = 675 s` → needs `bot_seconds ≥ 450`. Planned 682
+gives 1023 s, 152% of the gate (114% of the 15-minute target); `./playtime.sh` measures 682. Human estimate: 1.8 attempts
 per level on average → ~20 min plus menus.
 
 If tuning changes a level's `T` or `W`, recompute this table and keep the total ≥ 600 s

@@ -1,0 +1,46 @@
+{
+  "id": "lvl_10_gusty",
+  "word": "GUSTY",
+  "origin": [
+    650,
+    150
+  ],
+  "reveal": 40.0,
+  "window": 0.0,
+  "seed": 10,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 3.0,
+  "sky": "sky_overcast",
+  "wind": {
+    "base": [
+      10,
+      0
+    ],
+    "gusts": [
+      {
+        "t0": 8,
+        "dur": 4,
+        "u": 30,
+        "v": 0
+      },
+      {
+        "t0": 18,
+        "dur": 3,
+        "u": -20,
+        "v": 8
+      },
+      {
+        "t0": 27,
+        "dur": 4,
+        "u": 25,
+        "v": -6
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

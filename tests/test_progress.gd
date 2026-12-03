@@ -1,0 +1,73 @@
+extends TestCase
+
+const PATH := "user://test_progress.cfg"
+
+
+func _fresh() -> Progress:
+	return Progress.new(Progress.default_order())
+
+
+func test_fresh_state_unlocks_only_level_one() -> void:
+	var p := _fresh()
+	check_eq(p.order.size(), 15, "level count")
+	check(p.is_unlocked(p.order[0]), "level 1 is unlocked")
+	for i in range(1, 15):
+		check(not p.is_unlocked(p.order[i]), "%s is locked" % p.order[i])
+	check(not p.game_complete(), "not complete")
+	check(not p.started(), "not started")
+	check_eq(p.continue_level(), p.order[0], "continue points at level 1")
+
+
+func test_zero_stars_unlock_nothing_and_one_star_unlocks_the_next() -> void:
+	var p := _fresh()
+	p.record(p.order[0], 0)
+	check(not p.is_unlocked(p.order[1]), "0 stars unlock nothing")
+	p.record(p.order[0], 1)
+	check(p.is_unlocked(p.order[1]), "1 star unlocks the next")
+	check(not p.is_unlocked(p.order[2]), "only the next")
+	check_eq(p.next_level(p.order[0]), p.order[1], "next level")
+	check_eq(p.next_level(p.order[14]), "", "nothing after the last level")
+
+
+func test_best_stars_never_decrease() -> void:
+	var p := _fresh()
+	p.record(p.order[0], 3)
+	p.record(p.order[0], 1)
+	p.record(p.order[0], 0)
+	check_eq(p.stars(p.order[0]), 3, "best kept")
+	p.record("lvl_00_calm", 3)
+	check(not p.best_stars.has("lvl_00_calm"), "ids outside the order are ignored")
+	p.record(p.order[1], 9)
+	check_eq(p.stars(p.order[1]), 3, "stars are clamped to 3")
+
+
+func test_round_trip_through_a_config_file() -> void:
+	var p := _fresh()
+	p.record(p.order[0], 3)
+	p.record(p.order[1], 2)
+	p.record(p.order[2], 1)
+	check_eq(p.save(PATH), OK, "save")
+	var loaded := _fresh()
+	loaded.load_from(PATH)
+	check_eq(loaded.stars(p.order[0]), 3, "level 1")
+	check_eq(loaded.stars(p.order[1]), 2, "level 2")
+	check_eq(loaded.stars(p.order[2]), 1, "level 3")
+	check_eq(loaded.stars(p.order[3]), 0, "level 4")
+	check_eq(loaded.total_stars(), 6, "total")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+	var missing := _fresh()
+	missing.load_from(PATH)
+	check(not missing.started(), "a missing file loads as a fresh state")
+
+
+func test_game_complete_needs_every_level_passed() -> void:
+	var p := _fresh()
+	for i in 14:
+		p.record(p.order[i], 3)
+	check(not p.game_complete(), "14 levels is not complete")
+	p.record(p.order[14], 0)
+	check(not p.game_complete(), "level 15 at 0 stars is not complete")
+	p.record(p.order[14], 1)
+	check(p.game_complete(), "all passed")
+	check_eq(p.continue_level(), "", "nothing left to continue")
+	check_eq(p.total_stars(), 43, "total stars")

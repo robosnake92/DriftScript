@@ -32,6 +32,8 @@ var _mote_age := PackedFloat32Array()
 var _clock: float = 0.0
 var _time: float = 0.0
 var _running: bool = true
+# Menus draw only the drifting motes.
+var motes_only: bool = false
 
 
 func setup(wind: WindField, def: LevelDef.WindDef, balance: Balance, seed_value: int) -> void:
@@ -96,11 +98,11 @@ func _respawn(i: int) -> void:
 func _draw() -> void:
 	if _def == null:
 		return
-	for band in _bands:
+	for band in [] if motes_only else _bands:
 		var color := BAND_EAST if band.speed >= 0.0 else BAND_WEST
 		draw_rect(Rect2(_area.position.x, band.top, _area.size.x, band.bottom - band.top), color)
 		_draw_speed_label(Vector2(LABEL_X, band.top + 20.0), band.speed)
-	for th in _def.thermals:
+	for th in [] if motes_only else _def.thermals:
 		_draw_thermal(th)
 	for i in _mote_pos.size():
 		_draw_mote(i)

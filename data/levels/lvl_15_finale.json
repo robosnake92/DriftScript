@@ -1,0 +1,50 @@
+{
+  "id": "lvl_15_finale",
+  "word": "SEE YOU|NEXT YEAR",
+  "origin": [
+    150,
+    90
+  ],
+  "reveal": 96.0,
+  "window": 4.0,
+  "seed": 15007,
+  "start": [
+    1220,
+    300
+  ],
+  "start_heading_deg": 180,
+  "lens": 2.0,
+  "sky": "sky_night",
+  "wind": {
+    "base": [
+      -6,
+      0
+    ],
+    "shear": [
+      [
+        100,
+        2
+      ],
+      [
+        500,
+        -2
+      ]
+    ],
+    "gusts": [
+      {
+        "t0": 20,
+        "dur": 4,
+        "u": -15,
+        "v": 0
+      },
+      {
+        "t0": 50,
+        "dur": 4,
+        "u": 12,
+        "v": 0
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

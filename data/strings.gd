@@ -2,6 +2,9 @@ class_name Strings extends RefCounted
 
 const TITLE := "Drift Script"
 
+const START := "Start"
+const CONTINUE := "Continue"
+const QUIT := "Quit"
 const TAKE_OFF := "Take off"
 const NEXT := "Next"
 const RETRY := "Retry"
@@ -27,6 +30,13 @@ const BACK := "Back"
 const VOLUME := "Master volume"
 const FULLSCREEN := "Fullscreen"
 const LENS_BAR := "lens"
+const BEST := "Best"
+const LOCKED := "Locked"
+const LEVEL_SELECT_TITLE := "Choose a show"
+const END_TITLE := "Season's end"
+const END_STARS := "%d / 45 stars"
+const END_THANKS := "THANK YOU|FOR FLYING"
+const END_BACK := "Back to title"
 const WIND_SPEED := "%d kn"
 
 const RESULT := [

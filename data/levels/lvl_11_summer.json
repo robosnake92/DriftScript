@@ -1,0 +1,55 @@
+{
+  "id": "lvl_11_summer",
+  "word": "SUMMER",
+  "origin": [
+    600,
+    180
+  ],
+  "reveal": 48.0,
+  "window": 0.0,
+  "seed": 11,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 3.0,
+  "sky": "sky_golden",
+  "wind": {
+    "shear": [
+      [
+        150,
+        12
+      ],
+      [
+        350,
+        5
+      ]
+    ],
+    "thermals": [
+      {
+        "x": 800,
+        "sigma": 60,
+        "lift": 14,
+        "top": 60,
+        "bottom": 560
+      }
+    ],
+    "gusts": [
+      {
+        "t0": 12,
+        "dur": 4,
+        "u": 20,
+        "v": 0
+      },
+      {
+        "t0": 30,
+        "dur": 3,
+        "u": -15,
+        "v": 0
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": false
+}

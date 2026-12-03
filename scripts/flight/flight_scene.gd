@@ -74,8 +74,8 @@ func _build_views(level: LevelDef) -> void:
 	_result = ResultPanel.new()
 	ui.add_child(_result)
 	_result.retry_pressed.connect(_restart)
-	_result.next_pressed.connect(GameFlow.leave_level)
-	_result.select_pressed.connect(GameFlow.leave_level)
+	_result.next_pressed.connect(func() -> void: GameFlow.advance_from(GameFlow.level_id))
+	_result.select_pressed.connect(GameFlow.go_select)
 	_briefing = BriefingCard.new()
 	ui.add_child(_briefing)
 	_briefing.setup(level)
@@ -87,8 +87,8 @@ func _build_views(level: LevelDef) -> void:
 	_pause.restart_pressed.connect(func() -> void:
 		_resume()
 		_restart())
-	_pause.select_pressed.connect(_leave)
-	_pause.title_pressed.connect(_leave)
+	_pause.select_pressed.connect(_leave.bind(GameFlow.go_select))
+	_pause.title_pressed.connect(_leave.bind(GameFlow.go_title))
 
 
 # Each slot's displacement from the first to the last reveal moment; empty without a window.
@@ -112,9 +112,9 @@ func _resume() -> void:
 	_pause.close()
 
 
-func _leave() -> void:
+func _leave(destination: Callable) -> void:
 	get_tree().paused = false
-	GameFlow.leave_level()
+	destination.call()
 
 
 func _exit_tree() -> void:
@@ -229,6 +229,7 @@ func _show_result(moment: int) -> void:
 	_moment_strip.show_moments(scores, index)
 	_show_moment(index)
 	_result.show_result(result)
+	GameFlow.record_result(flow.level.id, result.stars)
 	_crowd_view.react(result.stars)
 	Sfx.play(["sfx_murmur", "sfx_applause_light", "sfx_cheer", "sfx_cheer"][result.stars])
 

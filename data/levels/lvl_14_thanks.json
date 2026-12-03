@@ -1,0 +1,45 @@
+{
+  "id": "lvl_14_thanks",
+  "word": "THANKS",
+  "origin": [
+    570,
+    170
+  ],
+  "reveal": 46.0,
+  "window": 6.0,
+  "seed": 14007,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 2.0,
+  "sky": "sky_dusk",
+  "wind": {
+    "base": [
+      10,
+      0
+    ],
+    "shear": [
+      [
+        150,
+        2
+      ],
+      [
+        450,
+        -2
+      ]
+    ],
+    "thermals": [
+      {
+        "x": 1050,
+        "sigma": 60,
+        "lift": 10,
+        "top": 60,
+        "bottom": 560
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": false
+}

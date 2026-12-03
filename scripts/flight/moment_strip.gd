@@ -4,7 +4,7 @@ signal selected(index: int)
 
 const CELL := Vector2(96.0, 56.0)
 const GAP := 8.0
-const TOP := 66.0
+const TOP := 470.0
 
 var _scores := PackedFloat32Array()
 var _index: int = 0

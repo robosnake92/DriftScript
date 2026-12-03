@@ -66,7 +66,9 @@ func _player(id: String, looping: bool) -> AudioStreamPlayer:
 
 func _on_node_added(node: Node) -> void:
 	if node is BaseButton:
-		(node as BaseButton).pressed.connect(play.bind("sfx_ui_click"))
+		var click := play.bind("sfx_ui_click")
+		if not (node as BaseButton).pressed.is_connected(click):
+			(node as BaseButton).pressed.connect(click)
 
 
 func _exit_tree() -> void:

@@ -37,20 +37,18 @@ func _ready() -> void:
 
 
 func open() -> void:
-	_volume.set_value_no_signal(db_to_linear(AudioServer.get_bus_volume_db(0)))
-	_fullscreen.set_pressed_no_signal(
-		DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN)
+	_volume.set_value_no_signal(db_to_linear(GameFlow.master_volume_db))
+	_fullscreen.set_pressed_no_signal(GameFlow.fullscreen)
 	visible = true
 	queue_redraw()
 
 
 func _on_volume(value: float) -> void:
-	AudioServer.set_bus_volume_db(0, linear_to_db(value) if value > 0.0 else -80.0)
+	GameFlow.set_master_volume(value)
 
 
 func _on_fullscreen(on: bool) -> void:
-	DisplayServer.window_set_mode(
-		DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
+	GameFlow.set_fullscreen(on)
 
 
 func _draw() -> void:

@@ -1,0 +1,42 @@
+{
+  "id": "lvl_09_float",
+  "word": "FLOAT",
+  "origin": [
+    620,
+    220
+  ],
+  "reveal": 42.0,
+  "window": 0.0,
+  "seed": 9,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 3.0,
+  "sky": "sky_afternoon",
+  "wind": {
+    "base": [
+      10,
+      0
+    ],
+    "thermals": [
+      {
+        "x": 500,
+        "sigma": 50,
+        "lift": 22,
+        "top": 60,
+        "bottom": 560
+      },
+      {
+        "x": 950,
+        "sigma": 60,
+        "lift": 18,
+        "top": 60,
+        "bottom": 560
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": false
+}

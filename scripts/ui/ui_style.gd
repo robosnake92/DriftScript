@@ -30,15 +30,17 @@ static func theme() -> Theme:
 	_theme = Theme.new()
 	_theme.default_font = ui()
 	_theme.default_font_size = 17
-	for state in ["normal", "hover", "pressed", "focus"]:
+	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var box := StyleBoxFlat.new()
 		box.bg_color = PAPER
 		if state == "hover" or state == "focus":
 			box.bg_color = PAPER.lerp(MARKER, 0.25)
 		elif state == "pressed":
 			box.bg_color = PAPER.lerp(MARKER, 0.5)
+		elif state == "disabled":
+			box.bg_color = PAPER.lerp(RULE, 0.6)
 		box.set_border_width_all(2)
-		box.border_color = INK
+		box.border_color = Color(INK, 0.4) if state == "disabled" else INK
 		box.set_corner_radius_all(6)
 		box.content_margin_left = 16.0
 		box.content_margin_right = 16.0
@@ -51,7 +53,21 @@ static func theme() -> Theme:
 	_theme.set_color("font_hover_color", "Button", INK)
 	_theme.set_color("font_pressed_color", "Button", INK)
 	_theme.set_color("font_focus_color", "Button", INK)
+	_theme.set_color("font_disabled_color", "Button", Color(INK, 0.45))
 	return _theme
+
+
+# Full-width centred label whose top edge sits at `top`.
+static func caption(text: String, top: float, font: Font, font_size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.position = Vector2(0.0, top)
+	label.size = Vector2(1280.0, font_size * 1.4)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_override("font", font)
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", INK)
+	return label
 
 
 # Five-pointed star polygon centred on `centre`.

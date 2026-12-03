@@ -1,0 +1,50 @@
+{
+  "id": "lvl_13_hooray",
+  "word": "HOORAY",
+  "origin": [
+    440,
+    170
+  ],
+  "reveal": 46.0,
+  "window": 6.0,
+  "seed": 13007,
+  "start": [
+    60,
+    300
+  ],
+  "start_heading_deg": 0,
+  "lens": 2.0,
+  "sky": "sky_dusk",
+  "wind": {
+    "base": [
+      6,
+      0
+    ],
+    "shear": [
+      [
+        150,
+        3
+      ],
+      [
+        450,
+        -3
+      ]
+    ],
+    "gusts": [
+      {
+        "t0": 10,
+        "dur": 4,
+        "u": 20,
+        "v": 0
+      },
+      {
+        "t0": 26,
+        "dur": 4,
+        "u": -15,
+        "v": 5
+      }
+    ]
+  },
+  "stars": null,
+  "first_order": true
+}

@@ -59,3 +59,25 @@ static func run_level(level: LevelDef, bot_id: String, balance: Balance, seed_va
 		"max_particles": max_particles,
 		"moment_scores": result.moments.map(func(m: Legibility.MomentReport) -> float: return m.score),
 	}
+
+
+# Plays the levels in order through `progress`, retrying a failed level up to `max_attempts`
+# times. Returns the sim seconds spent and whether every level ended passed.
+static func play_through(progress: Progress, bot_id: String, balance: Balance, max_attempts: int = 3) -> Dictionary:
+	var seconds := 0.0
+	var id: String = progress.order[0] if not progress.order.is_empty() else ""
+	while id != "":
+		var passed := false
+		for _attempt in max_attempts:
+			var result := run(id, bot_id, balance)
+			if result.has("error"):
+				break
+			seconds += float(result["seconds"])
+			progress.record(id, int(result["stars"]))
+			if result["passed"]:
+				passed = true
+				break
+		if not passed:
+			break
+		id = progress.next_level(id)
+	return {"seconds": seconds, "cleared": progress.game_complete()}

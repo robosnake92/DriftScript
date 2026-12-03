@@ -3,18 +3,17 @@ extends TestCase
 var _balance := Balance.load_default()
 
 
-func _authored_ids() -> PackedStringArray:
+func _level_ids() -> PackedStringArray:
 	var json := JSON.new()
 	json.parse(FileAccess.get_file_as_string("res://data/level_order.json"))
 	var out := PackedStringArray()
 	for id: String in json.data:
-		if FileAccess.file_exists(LevelLoader.LEVEL_DIR + id + ".json"):
-			out.append(id)
+		out.append(id)
 	return out
 
 
 func test_must_rules_for_every_authored_level() -> void:
-	for id in _authored_ids():
+	for id in _level_ids():
 		var level := LevelLoader.load_level(id, _balance).level
 		var number := int(level.level_number())
 		var solver := BotRunner.run(id, "solver", _balance)
