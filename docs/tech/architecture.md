@@ -4,7 +4,8 @@
 - **Godot 4.7.2** (4.7.2.stable verified on the dev machine; see `environment.md`), **2D**.
 - Renderer: **Forward+**. Captures of a MultiMesh soft-sprite test scene worked under
   Forward+ on this machine (2026-12-01). The owner's previous project found Compatibility
-  captures blank, so Compatibility isn't used. HDR 2D off.
+  captures blank, so Compatibility isn't used on desktop. The Web export overrides it with
+  `rendering_method.web="gl_compatibility"`, because browsers can't run Forward+. HDR 2D off.
 - **GDScript, statically typed** throughout. No addons, no GDExtension, no C#.
 - Window 1280×720, stretch mode `canvas_items`, aspect `keep`. Target 60 fps render, 30 Hz sim.
 - Physics engine unused. `physics/common/physics_ticks_per_second = 30`; the flight scene
@@ -13,7 +14,7 @@
 ## Project layout
 ```
 project.godot                 # hand-written; input actions from the GDD controls table
-export_presets.cfg            # "Linux" preset → export/linux/drift_script.x86_64
+export_presets.cfg            # "Linux" → export/linux/drift_script.x86_64; "Web" → export/web/index.html
 check.sh                      # import + headless tests; non-zero on any failure or script error
 playtime.sh                   # solver plays the whole game; last stdout line is JSON
 default_bus_layout.tres       # Master, SFX

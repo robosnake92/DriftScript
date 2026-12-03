@@ -49,7 +49,8 @@ pipeline game), plus what was checked here.
    read the viewport texture). In `-s` SceneTree scripts run windowed, awaiting
    `process_frame` in `_initialize()` and `RenderingServer.frame_post_draw` hung on this
    machine in the previous project.
-6. **Renderer:** Forward+ only. Compatibility produced blank captures before.
+6. **Renderer:** Forward+ only on desktop. Compatibility produced blank captures before. The
+   Web export uses Compatibility through the `rendering_method.web` override.
 7. **The editor is never required.** `project.godot` and `.tscn` files are written by hand;
    `--headless --import` generates `.godot/`.
 8. **Autoloads in `-s` scripts:** a script run with `-s` compiles before autoloads exist, so
@@ -81,6 +82,15 @@ pipeline game), plus what was checked here.
     packed array, and exactly where it doesn't.
 19. **Variable fonts:** Caveat and Nunito ship as `[wght]` variable TTFs. Load with
     `FontFile` and pick weights with `FontVariation` (`variation_opentype = {"wght": 700}`).
+20. **Web export:** `godot --headless --audio-driver Dummy --export-release "Web" export/web/index.html`.
+    The preset uses the no-threads template (`variant/thread_support=false`), because GitHub
+    Pages can't send the COOP/COEP headers a threaded build needs. To test silently, serve a
+    copy whose `index.html` has `"args":["--audio-driver","Dummy"]` in `GODOT_CONFIG`.
+21. **Deploy:** `.github/workflows/deploy-web.yml` runs on every push to `master` (and by
+    hand via `workflow_dispatch`): it downloads Godot and the export templates (checksummed,
+    cached per version), runs `./check.sh`, exports the "Web" preset and deploys it to
+    GitHub Pages at https://robosnake92.github.io/DriftScript/. A failing check blocks the
+    deploy. When upgrading Godot, bump `GODOT_VERSION` in the workflow too.
 
 ## External fetches
 - Fonts from the Google Fonts GitHub repo via curl, vendored with their OFL licences:

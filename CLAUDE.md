@@ -41,7 +41,8 @@ the owner. Read it only if a decision's rationale is unclear.
     level 4 (4 / 3 / 2 s); undo doesn't refund it.
   - Reveal windows translate slots with the flow; only deformation costs.
   - Undo = rewind to the start of the last stroke. No early reveal, no fast-forward.
-  - 15 levels in the order of `levels.md`; mouse + keyboard only; Forward+.
+  - 15 levels in the order of `levels.md`; mouse + keyboard only; Forward+ (the Web export uses
+    Compatibility, since browsers can't run Forward+).
 - **Tunable** (change freely when tests or bot data justify it): every number. Numbers live
   in `data/balance.tres` and the level JSON files. Record each change in the balance notes in
   `game-design.md`.
@@ -78,7 +79,10 @@ the owner. Read it only if a decision's rationale is unclear.
   model the starting numbers came from.
 - Git: commit at meaningful milestones (at least once per completed phase) with a single
   short subject line. No body, no Co-Authored-By trailer. Never commit `idea.md`, planning
-  docs outside `docs/`, or `.orch/`. There is no remote; never add one and never push.
+  docs outside `docs/`, or `.orch/`. The remote is `origin`
+  (github.com/robosnake92/DriftScript, public). Every push to `master` redeploys the Web
+  export to https://robosnake92.github.io/DriftScript/ through GitHub Actions. Push only
+  when the owner explicitly asks.
 - Keep `idea.md` ("Current State", "Next Steps", "Known Issues") updated as work lands, with
   the `Last updated` date. A future session must be able to pick up from it cold.
 - If a doc is wrong or out of date with what you built, fix the doc in the same change.
