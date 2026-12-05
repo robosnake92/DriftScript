@@ -28,7 +28,8 @@ func _ready() -> void:
 			GRID_TOP + (i / COLUMNS) * (CARD_SIZE.y + CARD_GAP.y))
 		card.size = CARD_SIZE
 		add_child(card)
-		card.setup(i + 1, id, progress.is_unlocked(id), progress.stars(id))
+		card.setup(i + 1, id, progress.is_unlocked(id), progress.stars(id),
+			progress.score(id) if progress.has_score(id) else -1.0)
 		card.chosen.connect(GameFlow.start_level)
 		if id == focus_id or (focus_card == null and focus_id == ""):
 			focus_card = card

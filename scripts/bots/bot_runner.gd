@@ -73,7 +73,7 @@ static func play_through(progress: Progress, bot_id: String, balance: Balance, m
 			if result.has("error"):
 				break
 			seconds += float(result["seconds"])
-			progress.record(id, int(result["stars"]))
+			progress.record(id, int(result["stars"]), float(result["legibility"]))
 			if result["passed"]:
 				passed = true
 				break

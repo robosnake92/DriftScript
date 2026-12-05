@@ -1,9 +1,12 @@
 class_name Progress extends RefCounted
 
 const SECTION := "progress"
+const SCORE_SECTION := "best_score"
 
 var order := PackedStringArray()
 var best_stars: Dictionary = {}
+# Best legibility (0-1) per level, over every finished attempt, passed or not.
+var best_score: Dictionary = {}
 
 
 func _init(level_order: PackedStringArray = PackedStringArray()) -> void:
@@ -23,11 +26,23 @@ func stars(id: String) -> int:
 	return int(best_stars.get(id, 0))
 
 
-# Keeps the best result; ids outside the order are ignored.
-func record(id: String, earned: int) -> void:
+func has_score(id: String) -> bool:
+	return best_score.has(id)
+
+
+# Best legibility, or 0 when the level has no finished attempt.
+func score(id: String) -> float:
+	return float(best_score.get(id, 0.0))
+
+
+# Keeps the best result; ids outside the order are ignored. A negative legibility means the
+# caller has no score to record.
+func record(id: String, earned: int, legibility: float = -1.0) -> void:
 	if not order.has(id):
 		return
 	best_stars[id] = maxi(stars(id), clampi(earned, 0, 3))
+	if legibility >= 0.0:
+		best_score[id] = maxf(float(best_score.get(id, 0.0)), clampf(legibility, 0.0, 1.0))
 
 
 func is_unlocked(id: String) -> bool:
@@ -78,13 +93,16 @@ func save(path: String) -> Error:
 	for id in order:
 		if stars(id) > 0:
 			file.set_value(SECTION, id, stars(id))
+		if has_score(id):
+			file.set_value(SCORE_SECTION, id, score(id))
 	return file.save(path)
 
 
 func load_from(path: String) -> void:
 	best_stars.clear()
+	best_score.clear()
 	var file := ConfigFile.new()
 	if file.load(path) != OK:
 		return
 	for id in order:
-		record(id, int(file.get_value(SECTION, id, 0)))
+		record(id, int(file.get_value(SECTION, id, 0)), float(file.get_value(SCORE_SECTION, id, -1.0)))

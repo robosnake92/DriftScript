@@ -222,8 +222,9 @@ particle's position at the reveal within 2 px (tested).
 
 ## Level flow and screens
 - **Title** (smoke-letter logo, Start / Continue, Level select, Settings, Quit).
-- **Level select:** 15 cards in a 5×3 grid; best stars; locked cards greyed. Level 1 is
-  always unlocked; a level unlocks when the previous has ≥ 1★.
+- **Level select:** 15 cards in a 5×3 grid; best stars and best legibility ("Best 93%",
+  from any finished attempt, passed or not, in either lettering); locked cards greyed.
+  Level 1 is always unlocked; a level unlocks when the previous has ≥ 1★.
 - **Briefing card:** level number, word, framing line, reveal time (and window), wind
   summary (component icons), lens budget, "Take off".
 - **Flight:** sky, motes, bands, thermals, reading frame, smoke, plane, crowd, HUD

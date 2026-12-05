@@ -31,7 +31,7 @@ func _ready() -> void:
 		set_cursive(_args.has("cursive"))
 		var passed := int(_args.get("progress", 0))
 		for i in mini(passed, progress.order.size()):
-			progress.record(progress.order[i], 3)
+			progress.record(progress.order[i], 3, 0.9)
 		return
 	# Tests and tools run headless and must not depend on the player's saved settings.
 	if DisplayServer.get_name() == "headless":
@@ -63,8 +63,8 @@ func go_end() -> void:
 
 
 # Records the result of an attempt and saves it.
-func record_result(id: String, stars: int) -> void:
-	progress.record(id, stars)
+func record_result(id: String, stars: int, legibility: float) -> void:
+	progress.record(id, stars, legibility)
 	if persists():
 		progress.save(PROGRESS_PATH)
 

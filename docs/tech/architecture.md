@@ -42,7 +42,7 @@ scripts/
     reveal.gd                 # Reveal: moment times for a level (seeded)
     legibility.gd             # Legibility: pure scoring of a particle snapshot
     forecast.gd               # Forecast: RK4 forward integration of a point
-    progress.gd               # Progress: unlocks, best stars, game_complete (node-free)
+    progress.gd               # Progress: unlocks, best stars and score, game_complete (node-free)
   defs/
     balance.gd                # Balance (Resource)
     level_def.gd              # LevelDef, WindDef, ThermalDef, GustDef (RefCounted)
@@ -283,9 +283,11 @@ within 2 px of the actual particle at the first moment.
 
 ## Progress and persistence
 `Progress` (node-free) holds `best_stars: Dictionary[String, int]` and the level order.
-`record(id, stars)` keeps the best; `is_unlocked(id)` (first level, or previous ≥ 1★);
-`next_level(id)`; `game_complete()` (every level ≥ 1★). `GameFlow` saves it to
-`user://progress.cfg` and settings (`master_volume_db`, `fullscreen`) to
+`record(id, stars, legibility)` keeps the best stars and the best legibility (sections
+`progress` and `best_score`; files saved before scores existed load with no score);
+`is_unlocked(id)` (first level, or previous ≥ 1★); `next_level(id)`; `game_complete()`
+(every level ≥ 1★). `GameFlow` saves it to `user://progress.cfg` and settings
+(`master_volume_db`, `fullscreen`, `cursive`) to
 `user://settings.cfg` via `ConfigFile`. Tests use `user://test_*.cfg` and erase them.
 
 ## Performance budgets (measured or to measure)

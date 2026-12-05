@@ -41,6 +41,41 @@ func test_best_stars_never_decrease() -> void:
 	check_eq(p.stars(p.order[1]), 3, "stars are clamped to 3")
 
 
+func test_best_score_keeps_the_highest_attempt() -> void:
+	var p := _fresh()
+	var id := p.order[0]
+	check(not p.has_score(id), "no score before an attempt")
+	p.record(id, 0, 0.31)
+	check(p.has_score(id), "a failed attempt still records its score")
+	p.record(id, 2, 0.72)
+	p.record(id, 1, 0.5)
+	check_near(p.score(id), 0.72, 1e-6, "best score kept")
+	p.record(id, 3)
+	check_near(p.score(id), 0.72, 1e-6, "a record without a score leaves it alone")
+	p.record(id, 3, 1.4)
+	check_near(p.score(id), 1.0, 1e-6, "scores are clamped to 1")
+
+
+func test_scores_round_trip_and_old_files_load() -> void:
+	var p := _fresh()
+	p.record(p.order[0], 3, 0.934)
+	p.record(p.order[1], 0, 0.2)
+	check_eq(p.save(PATH), OK, "save")
+	var loaded := _fresh()
+	loaded.load_from(PATH)
+	check_near(loaded.score(p.order[0]), 0.934, 1e-6, "level 1 score")
+	check_near(loaded.score(p.order[1]), 0.2, 1e-6, "failed level 2 score")
+	check(not loaded.has_score(p.order[2]), "unplayed level has no score")
+	var old := ConfigFile.new()
+	old.set_value(Progress.SECTION, p.order[0], 2)
+	old.save(PATH)
+	var legacy := _fresh()
+	legacy.load_from(PATH)
+	check_eq(legacy.stars(p.order[0]), 2, "stars from a file saved before scores existed")
+	check(not legacy.has_score(p.order[0]), "no score invented for an old file")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+
+
 func test_round_trip_through_a_config_file() -> void:
 	var p := _fresh()
 	p.record(p.order[0], 3)
