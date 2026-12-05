@@ -235,7 +235,7 @@ func _show_result(moment: int) -> void:
 	_overlay.thresholds = thresholds
 	_show_moment(index)
 	_result.show_result(result)
-	GameFlow.record_result(flow.level.id, result.stars, result.legibility)
+	GameFlow.record_result(flow.level.id, result.stars, result.legibility, flow.sim.layout.style)
 	_crowd_view.react(result.stars)
 	Sfx.play(["sfx_murmur", "sfx_applause_light", "sfx_cheer", "sfx_cheer"][result.stars])
 

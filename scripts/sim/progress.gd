@@ -1,12 +1,16 @@
 class_name Progress extends RefCounted
 
 const SECTION := "progress"
-const SCORE_SECTION := "best_score"
+const SCORE_SECTIONS := {
+	Glyphs.Style.PRINT: "best_score",
+	Glyphs.Style.CURSIVE: "best_score_cursive",
+}
 
 var order := PackedStringArray()
 var best_stars: Dictionary = {}
-# Best legibility (0-1) per level, over every finished attempt, passed or not.
-var best_score: Dictionary = {}
+# Best legibility (0-1) per lettering and level, over every finished attempt, passed or not.
+# Stars are shared between letterings; scores are not.
+var best_score: Dictionary = {Glyphs.Style.PRINT: {}, Glyphs.Style.CURSIVE: {}}
 
 
 func _init(level_order: PackedStringArray = PackedStringArray()) -> void:
@@ -26,23 +30,24 @@ func stars(id: String) -> int:
 	return int(best_stars.get(id, 0))
 
 
-func has_score(id: String) -> bool:
-	return best_score.has(id)
+func has_score(id: String, style: Glyphs.Style = Glyphs.Style.PRINT) -> bool:
+	return best_score[style].has(id)
 
 
-# Best legibility, or 0 when the level has no finished attempt.
-func score(id: String) -> float:
-	return float(best_score.get(id, 0.0))
+# Best legibility in a lettering, or 0 when the level has no finished attempt in it.
+func score(id: String, style: Glyphs.Style = Glyphs.Style.PRINT) -> float:
+	return float(best_score[style].get(id, 0.0))
 
 
 # Keeps the best result; ids outside the order are ignored. A negative legibility means the
 # caller has no score to record.
-func record(id: String, earned: int, legibility: float = -1.0) -> void:
+func record(id: String, earned: int, legibility: float = -1.0,
+		style: Glyphs.Style = Glyphs.Style.PRINT) -> void:
 	if not order.has(id):
 		return
 	best_stars[id] = maxi(stars(id), clampi(earned, 0, 3))
 	if legibility >= 0.0:
-		best_score[id] = maxf(float(best_score.get(id, 0.0)), clampf(legibility, 0.0, 1.0))
+		best_score[style][id] = maxf(score(id, style), clampf(legibility, 0.0, 1.0))
 
 
 func is_unlocked(id: String) -> bool:
@@ -93,16 +98,20 @@ func save(path: String) -> Error:
 	for id in order:
 		if stars(id) > 0:
 			file.set_value(SECTION, id, stars(id))
-		if has_score(id):
-			file.set_value(SCORE_SECTION, id, score(id))
+		for style: Glyphs.Style in SCORE_SECTIONS:
+			if has_score(id, style):
+				file.set_value(SCORE_SECTIONS[style], id, score(id, style))
 	return file.save(path)
 
 
 func load_from(path: String) -> void:
 	best_stars.clear()
-	best_score.clear()
+	for style: Glyphs.Style in best_score:
+		best_score[style].clear()
 	var file := ConfigFile.new()
 	if file.load(path) != OK:
 		return
 	for id in order:
-		record(id, int(file.get_value(SECTION, id, 0)), float(file.get_value(SCORE_SECTION, id, -1.0)))
+		record(id, int(file.get_value(SECTION, id, 0)))
+		for style: Glyphs.Style in SCORE_SECTIONS:
+			record(id, 0, float(file.get_value(SCORE_SECTIONS[style], id, -1.0)), style)

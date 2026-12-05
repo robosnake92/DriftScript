@@ -9,12 +9,12 @@ var level_id: String = ""
 var _number: int = 0
 var _word: String = ""
 var _stars: int = 0
-var _best: float = -1.0
+var _best: Dictionary = {}
 var _unlocked: bool = false
 
 
-# `best` is the best legibility (0-1), or negative when the level has no finished attempt.
-func setup(number: int, id: String, unlocked: bool, stars: int, best: float = -1.0) -> void:
+# `best` maps a lettering to its best legibility (0-1); letterings never finished are absent.
+func setup(number: int, id: String, unlocked: bool, stars: int, best: Dictionary = {}) -> void:
 	level_id = id
 	_number = number
 	_unlocked = unlocked
@@ -31,9 +31,17 @@ func _draw() -> void:
 	var ink := UiStyle.INK if _unlocked else Color(UiStyle.INK, 0.45)
 	draw_string(UiStyle.hand(700), Vector2(14.0, 42.0), Strings.LEVEL_NUMBER % _number,
 		HORIZONTAL_ALIGNMENT_LEFT, -1.0, 34, ink)
-	if _unlocked and _best >= 0.0:
-		draw_string(UiStyle.ui(700), Vector2(14.0, 38.0), Strings.BEST_SCORE % roundi(_best * 100.0),
-			HORIZONTAL_ALIGNMENT_RIGHT, size.x - 28.0, 18, Color(UiStyle.INK, 0.7))
+	if _unlocked:
+		var row := 0
+		for style: Glyphs.Style in [Glyphs.Style.PRINT, Glyphs.Style.CURSIVE]:
+			if not _best.has(style):
+				continue
+			var label: String = Strings.BEST_PRINT if style == Glyphs.Style.PRINT else Strings.BEST_CURSIVE
+			var active := style == Glyphs.style
+			draw_string(UiStyle.ui(800 if active else 600), Vector2(14.0, 27.0 + row * 19.0),
+				label % roundi(float(_best[style]) * 100.0), HORIZONTAL_ALIGNMENT_RIGHT,
+				size.x - 28.0, 15, Color(UiStyle.INK, 0.9 if active else 0.5))
+			row += 1
 	var text := _word if _unlocked else Strings.LOCKED
 	var font := UiStyle.ui(700)
 	var font_size := WORD_FONT_MAX

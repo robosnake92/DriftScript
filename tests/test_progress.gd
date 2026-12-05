@@ -56,6 +56,32 @@ func test_best_score_keeps_the_highest_attempt() -> void:
 	check_near(p.score(id), 1.0, 1e-6, "scores are clamped to 1")
 
 
+func test_letterings_keep_separate_scores() -> void:
+	var p := _fresh()
+	var id := p.order[0]
+	p.record(id, 3, 0.95)
+	p.record(id, 1, 0.6, Glyphs.Style.CURSIVE)
+	check_near(p.score(id, Glyphs.Style.PRINT), 0.95, 1e-6, "print best")
+	check_near(p.score(id, Glyphs.Style.CURSIVE), 0.6, 1e-6, "cursive best is its own")
+	check_eq(p.stars(id), 3, "stars are shared")
+	check_eq(p.save(PATH), OK, "save")
+	var loaded := _fresh()
+	loaded.load_from(PATH)
+	check_near(loaded.score(id, Glyphs.Style.CURSIVE), 0.6, 1e-6, "cursive score round trip")
+	check_near(loaded.score(id, Glyphs.Style.PRINT), 0.95, 1e-6, "print score round trip")
+	check(not loaded.has_score(p.order[1], Glyphs.Style.CURSIVE), "no cursive score invented")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+
+
+func test_layout_remembers_its_lettering() -> void:
+	var balance := Balance.load_default()
+	var level := LevelLoader.load_level(Progress.default_order()[0], balance).level
+	Glyphs.style = Glyphs.Style.CURSIVE
+	var layout := WordLayout.new(level, balance)
+	Glyphs.style = Glyphs.Style.PRINT
+	check_eq(layout.style, Glyphs.Style.CURSIVE, "a run is scored under the lettering it started with")
+
+
 func test_scores_round_trip_and_old_files_load() -> void:
 	var p := _fresh()
 	p.record(p.order[0], 3, 0.934)

@@ -28,8 +28,11 @@ func _ready() -> void:
 			GRID_TOP + (i / COLUMNS) * (CARD_SIZE.y + CARD_GAP.y))
 		card.size = CARD_SIZE
 		add_child(card)
-		card.setup(i + 1, id, progress.is_unlocked(id), progress.stars(id),
-			progress.score(id) if progress.has_score(id) else -1.0)
+		var best := {}
+		for style: Glyphs.Style in Progress.SCORE_SECTIONS:
+			if progress.has_score(id, style):
+				best[style] = progress.score(id, style)
+		card.setup(i + 1, id, progress.is_unlocked(id), progress.stars(id), best)
 		card.chosen.connect(GameFlow.start_level)
 		if id == focus_id or (focus_card == null and focus_id == ""):
 			focus_card = card

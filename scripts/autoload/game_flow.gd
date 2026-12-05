@@ -32,6 +32,7 @@ func _ready() -> void:
 		var passed := int(_args.get("progress", 0))
 		for i in mini(passed, progress.order.size()):
 			progress.record(progress.order[i], 3, 0.9)
+			progress.record(progress.order[i], 3, 0.84, Glyphs.Style.CURSIVE)
 		return
 	# Tests and tools run headless and must not depend on the player's saved settings.
 	if DisplayServer.get_name() == "headless":
@@ -63,8 +64,8 @@ func go_end() -> void:
 
 
 # Records the result of an attempt and saves it.
-func record_result(id: String, stars: int, legibility: float) -> void:
-	progress.record(id, stars, legibility)
+func record_result(id: String, stars: int, legibility: float, style: Glyphs.Style) -> void:
+	progress.record(id, stars, legibility, style)
 	if persists():
 		progress.save(PROGRESS_PATH)
 

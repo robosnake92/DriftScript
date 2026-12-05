@@ -283,8 +283,10 @@ within 2 px of the actual particle at the first moment.
 
 ## Progress and persistence
 `Progress` (node-free) holds `best_stars: Dictionary[String, int]` and the level order.
-`record(id, stars, legibility)` keeps the best stars and the best legibility (sections
-`progress` and `best_score`; files saved before scores existed load with no score);
+`record(id, stars, legibility, style)` keeps the best stars (shared) and the best
+legibility per lettering (sections `progress`, `best_score` and `best_score_cursive`; files
+saved before scores existed load with no score). A run's lettering is
+`FlightSim.layout.style`, fixed when the layout is built;
 `is_unlocked(id)` (first level, or previous ≥ 1★); `next_level(id)`; `game_complete()`
 (every level ≥ 1★). `GameFlow` saves it to `user://progress.cfg` and settings
 (`master_volume_db`, `fullscreen`, `cursive`) to

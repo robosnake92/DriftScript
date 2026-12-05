@@ -14,12 +14,15 @@ class Slot extends RefCounted:
 	var segments := PackedVector2Array()
 
 var slots: Array[Slot] = []
+# The lettering the slots were built with.
+var style: Glyphs.Style
 var unit: float
 var balance: Balance
 
 
 func _init(level: LevelDef, balance_res: Balance) -> void:
 	balance = balance_res
+	style = Glyphs.style
 	unit = level.glyph_unit if level.glyph_unit > 0.0 else balance.glyph_unit
 	var column := 0
 	var line := 0
