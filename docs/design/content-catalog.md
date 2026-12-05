@@ -45,6 +45,20 @@ a stroke. Template lengths in grid units (check values for the test, ±0.01): I,
 O 17.66; B 22.14; mean over all 26 letters 15.61. `glyph_q`'s tail pokes 0.3 units outside
 the box; that's intended and inside the slot margin.
 
+### Cursive glyphs
+The cursive lettering (Settings → Cursive lettering) uses joined lowercase templates in
+`data/glyphs_cursive.json`, keyed by the same uppercase letters. They are generated, not
+hand-copied: `tools/gen_cursive_glyphs.py` holds each letter as path data (lines and cubic
+curves) and flattens it. Every letter's first stroke runs from (-0.75, 3.015) to (4.75, 3.015),
+half way into the 30 px gap on each side, so neighbours
+meet and the word reads as one joined line; i and j dots and the t and x crosses are separate
+short strokes. Baseline 4.5, x-height top 1.8, descenders to 6.0. The x-height is deliberately
+tall: with a short one the bodies sat inside a single shear band on PICNIC and the
+wind-ignoring naive bot passed (0.47). The o is drawn clockwise and the r and s shoulders are
+rounded, because a reversal sharper than the plane's turn cap leaves stray smoke. In a layout,
+the lead-out of a letter with no letter after it is trimmed at the box edge; lead-ins are
+kept as the run-up into the first letter. `test_glyphs.gd` checks the joins and bounds.
+
 ## Levels
 Order is fixed by `data/level_order.json`. Full specs in `levels.md`.
 

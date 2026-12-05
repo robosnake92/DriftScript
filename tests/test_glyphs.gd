@@ -26,6 +26,38 @@ func test_points_stay_inside_the_grid() -> void:
 					"%s point %s inside the grid" % [char(code), pt])
 
 
+func test_cursive_letters_join() -> void:
+	Glyphs.style = Glyphs.Style.CURSIVE
+	for code in range(65, 91):
+		var ch := char(code)
+		var strokes := Glyphs.strokes(ch)
+		check(not strokes.is_empty(), "cursive %s has strokes" % ch)
+		if strokes.is_empty():
+			continue
+		var main := strokes[0]
+		check_vec_near(main[0], Vector2(-0.75, 3.015), 1e-3, "cursive %s enters at the join" % ch)
+		check_vec_near(main[main.size() - 1], Vector2(4.75, 3.015), 1e-3, "cursive %s leaves at the join" % ch)
+		for stroke in strokes:
+			for pt in stroke:
+				check(pt.x >= -0.75 - 1e-4 and pt.x <= 4.75 + 1e-4 and pt.y >= 0.0 and pt.y <= 6.3,
+					"cursive %s point %s inside the slot and its half gaps" % [ch, pt])
+	Glyphs.style = Glyphs.Style.PRINT
+	check_near(Glyphs.length("O"), 17.66, 0.01, "print table is back after switching")
+
+
+func test_layout_keeps_its_lettering() -> void:
+	var balance := Balance.load_default()
+	var level := LevelLoader.load_level("lvl_00_calm", balance).level
+	var layout := WordLayout.new(level, balance)
+	var before := layout.strokes_world(layout.slots[0])
+	Glyphs.style = Glyphs.Style.CURSIVE
+	var after := layout.strokes_world(layout.slots[0])
+	var cursive := WordLayout.new(level, balance)
+	Glyphs.style = Glyphs.Style.PRINT
+	check(before == after, "a built layout ignores a later style change")
+	check(cursive.slots[0].strokes != layout.slots[0].strokes, "a new layout uses the new style")
+
+
 func test_resample_spacing() -> void:
 	var line := PackedVector2Array([Vector2.ZERO, Vector2(60, 0)])
 	var out := Glyphs.resample(line, 6.0)

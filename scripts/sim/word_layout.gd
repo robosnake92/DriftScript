@@ -7,6 +7,8 @@ class Slot extends RefCounted:
 	var column: int
 	var box: Rect2
 	var centre: Vector2
+	# Glyph strokes in grid units, fixed when the layout is built.
+	var strokes: Array[PackedVector2Array] = []
 	# Score samples and glyph segments in pixels, relative to box.position.
 	var samples := PackedVector2Array()
 	var segments := PackedVector2Array()
@@ -21,7 +23,9 @@ func _init(level: LevelDef, balance_res: Balance) -> void:
 	unit = level.glyph_unit if level.glyph_unit > 0.0 else balance.glyph_unit
 	var column := 0
 	var line := 0
-	for ch in level.word:
+	var word := level.word
+	for k in word.length():
+		var ch := word[k]
 		if ch == "|":
 			line += 1
 			column = 0
@@ -38,7 +42,9 @@ func _init(level: LevelDef, balance_res: Balance) -> void:
 			level.origin + Vector2(column * balance.letter_pitch, line * balance.line_pitch),
 			Vector2(4.0, 6.0) * unit)
 		slot.centre = slot.box.get_center()
-		for stroke in Glyphs.strokes(ch):
+		var joined_right := k + 1 < word.length() and _is_letter(word[k + 1])
+		slot.strokes = Glyphs.strokes(ch, joined_right)
+		for stroke in slot.strokes:
 			var local := PackedVector2Array()
 			for pt in stroke:
 				local.append(pt * unit)
@@ -50,11 +56,15 @@ func _init(level: LevelDef, balance_res: Balance) -> void:
 		column += 1
 
 
+static func _is_letter(ch: String) -> bool:
+	return ch != " " and ch != "|"
+
+
 # World-space strokes of a slot, translated by `offset`.
 func strokes_world(slot: Slot, offset: Vector2 = Vector2.ZERO) -> Array[PackedVector2Array]:
 	var out: Array[PackedVector2Array] = []
 	var shift := slot.box.position + offset
-	for stroke in Glyphs.strokes(slot.ch):
+	for stroke in slot.strokes:
 		var world := PackedVector2Array()
 		for pt in stroke:
 			world.append(shift + pt * unit)

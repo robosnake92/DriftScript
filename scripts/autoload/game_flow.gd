@@ -15,6 +15,7 @@ var level_id: String = "lvl_01_sky"
 var progress := Progress.new(Progress.default_order())
 var master_volume_db: float = 0.0
 var fullscreen: bool = false
+var cursive: bool = false
 # Navigation tests set this to record destinations in `navigation_log` instead of changing
 # scenes, and to keep progress and settings off the disk.
 var dry_run: bool = false
@@ -27,9 +28,13 @@ var _args := CliArgs.current()
 func _ready() -> void:
 	capture = _args.has("capture")
 	if capture:
+		set_cursive(_args.has("cursive"))
 		var passed := int(_args.get("progress", 0))
 		for i in mini(passed, progress.order.size()):
 			progress.record(progress.order[i], 3)
+		return
+	# Tests and tools run headless and must not depend on the player's saved settings.
+	if DisplayServer.get_name() == "headless":
 		return
 	progress.load_from(PROGRESS_PATH)
 	_load_settings()
@@ -93,7 +98,14 @@ func set_fullscreen(on: bool) -> void:
 	save_settings()
 
 
+func set_cursive(on: bool) -> void:
+	cursive = on
+	apply_settings()
+	save_settings()
+
+
 func apply_settings() -> void:
+	Glyphs.style = Glyphs.Style.CURSIVE if cursive else Glyphs.Style.PRINT
 	if dry_run or capture:
 		return
 	AudioServer.set_bus_volume_db(0, master_volume_db)
@@ -107,6 +119,7 @@ func save_settings() -> void:
 	var file := ConfigFile.new()
 	file.set_value(SETTINGS_SECTION, "master_volume_db", master_volume_db)
 	file.set_value(SETTINGS_SECTION, "fullscreen", fullscreen)
+	file.set_value(SETTINGS_SECTION, "cursive", cursive)
 	file.save(SETTINGS_PATH)
 
 
@@ -116,6 +129,7 @@ func _load_settings() -> void:
 		return
 	master_volume_db = float(file.get_value(SETTINGS_SECTION, "master_volume_db", 0.0))
 	fullscreen = bool(file.get_value(SETTINGS_SECTION, "fullscreen", false))
+	cursive = bool(file.get_value(SETTINGS_SECTION, "cursive", false))
 
 
 func _go(screen: Screen, path: String) -> void:

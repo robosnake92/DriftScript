@@ -25,7 +25,38 @@ class StrokeTrajectories extends RefCounted:
 		return traj[sample * length + mini(n, last_tick) - n0]
 
 
+const DELAY_FRACTIONS: Array[float] = [0.9, 0.7, 0.5]
+# The plane overshoots tight turns by up to about this many px, so a plan this close to the
+# airspace edge counts as leaving it when deciding whether to start later.
+const EDGE_MARGIN := 20.0
+
+
+# Writes as early as possible. If that drifts the plan to the airspace edge and time is
+# spare before the reveal, the start is held back so less pre-distortion is needed.
 static func plan(level: LevelDef, balance: Balance, mode: Mode) -> Plan:
+	var out := _plan(level, balance, mode, 0)
+	var inner := balance.airspace.grow(-EDGE_MARGIN)
+	if _inside(out, inner):
+		return out
+	var hz := balance.sim_hz
+	var spare := roundi(level.reveal * hz) - roundi(balance.solver_end_margin * hz) - out.last_smoke_tick
+	for fraction in DELAY_FRACTIONS:
+		if spare <= 0:
+			break
+		var delayed := _plan(level, balance, mode, int(spare * fraction))
+		if _inside(delayed, inner) and not delayed.late:
+			return delayed
+	return out
+
+
+static func _inside(p: Plan, area: Rect2) -> bool:
+	for pos in p.cursor:
+		if not area.has_point(pos):
+			return false
+	return true
+
+
+static func _plan(level: LevelDef, balance: Balance, mode: Mode, delay: int) -> Plan:
 	var wind := WindField.new(level.wind, balance)
 	var layout := WordLayout.new(level, balance)
 	var hz := balance.sim_hz
@@ -38,7 +69,7 @@ static func plan(level: LevelDef, balance: Balance, mode: Mode) -> Plan:
 	var approach := balance.solver_approach
 
 	var cur := level.start
-	var tick := 0
+	var tick := delay
 	for slot in layout.slots:
 		for poly in layout.strokes_world(slot, offsets[slot.index]):
 			var samples := Glyphs.resample(poly, balance.solver_sample_spacing)

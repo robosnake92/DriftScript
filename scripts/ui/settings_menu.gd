@@ -2,11 +2,12 @@ class_name SettingsMenu extends Control
 
 signal closed
 
-const RECT := Rect2(440.0, 200.0, 400.0, 260.0)
+const RECT := Rect2(440.0, 180.0, 400.0, 300.0)
 const MIN_DB := -40.0
 
 var _volume: HSlider
 var _fullscreen: CheckBox
+var _cursive: CheckBox
 var _back: Button
 
 
@@ -28,6 +29,11 @@ func _ready() -> void:
 	_fullscreen.position = Vector2(RECT.position.x + 40.0, RECT.position.y + 150.0)
 	_fullscreen.toggled.connect(_on_fullscreen)
 	add_child(_fullscreen)
+	_cursive = CheckBox.new()
+	_cursive.text = Strings.CURSIVE
+	_cursive.position = Vector2(RECT.position.x + 40.0, RECT.position.y + 190.0)
+	_cursive.toggled.connect(_on_cursive)
+	add_child(_cursive)
 	_back = Button.new()
 	_back.text = Strings.BACK
 	_back.size = Vector2(160.0, 42.0)
@@ -40,6 +46,7 @@ func _ready() -> void:
 func open() -> void:
 	_volume.set_value_no_signal(db_to_linear(GameFlow.master_volume_db))
 	_fullscreen.set_pressed_no_signal(GameFlow.fullscreen)
+	_cursive.set_pressed_no_signal(GameFlow.cursive)
 	visible = true
 	_back.grab_focus()
 	queue_redraw()
@@ -51,6 +58,10 @@ func _on_volume(value: float) -> void:
 
 func _on_fullscreen(on: bool) -> void:
 	GameFlow.set_fullscreen(on)
+
+
+func _on_cursive(on: bool) -> void:
+	GameFlow.set_cursive(on)
 
 
 func _draw() -> void:

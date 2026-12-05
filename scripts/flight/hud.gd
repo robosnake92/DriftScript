@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if _flow == null:
 		return
-	var word := _flow.level.word.replace("|", " / ")
+	var word := Glyphs.display(_flow.level.word).replace("|", " / ")
 	draw_string(UiStyle.ui(700), WORD_POS, word, HORIZONTAL_ALIGNMENT_LEFT, -1.0, 22, _ink)
 	_draw_gust_strip()
 	_draw_lens_bar()

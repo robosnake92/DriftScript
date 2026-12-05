@@ -30,7 +30,7 @@ func _ready() -> void:
 func setup(level: LevelDef) -> void:
 	var number := level.level_number()
 	_number = Strings.LEVEL_NUMBER % int(number) if number != "00" else ""
-	_word = level.word.replace("|", "  /  ")
+	_word = Glyphs.display(level.word).replace("|", "  /  ")
 	_frame = Strings.frame(number)
 	_hint = Strings.hint(number)
 	_timing = Strings.REVEAL_AT % roundi(level.reveal)

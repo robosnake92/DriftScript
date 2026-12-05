@@ -134,6 +134,11 @@ level loader). This keeps every target reachable.
   at `origin + (column × pitch, line × line_pitch)`. During flight the slots are drawn as
   dashed boxes with the target letters as faint outlines. The player always knows what to
   write and where it must end up.
+- **Lettering:** print (the capitals above, default) or cursive (joined lowercase, set in
+  Settings). A layout copies its templates when it is built, so switching mid-level takes
+  effect from the next attempt. Levels, wind and star thresholds are the same in both; every
+  Must rule in `levels.md` holds for both letterings (`test_slow_levels.gd` runs both).
+  Progress and stars are shared between the two.
 
 ## Reveal and scoring
 ### Reveal moments
@@ -225,7 +230,8 @@ particle's position at the reveal within 2 px (tested).
   (countdown, gust strip, lens bar, word).
 - **Result:** the score overlay plus a panel: Next (if passed), Retry, Level select.
 - **Pause:** Resume, Restart, Level select, Settings, Quit to title.
-- **Settings:** master volume, fullscreen. (Stored in `user://settings.cfg`.)
+- **Settings:** master volume, fullscreen, cursive lettering. (Stored in
+  `user://settings.cfg`; headless test and tool runs ignore the file.)
 - **End screen** after level 15 passes: total stars out of 45 and a thank-you line written
   in smoke. Then back to the title.
 
@@ -334,3 +340,29 @@ retuned (each re-run through `test_slow_levels` until every rule held):
 | 15 `lvl_15_finale` SEE YOU / NEXT YEAR (T 96) | 0.96 | 0.97 | 0.93 | 0.17 | 0.00 |
 
 `./playtime.sh`: `{"bot_seconds":682.0,"cleared":true}` (gate 450).
+
+**2026-12-05, cursive lettering.** Owner request from player feedback. No level, wind or
+threshold changed. Cursive glyphs tuned until every Must rule holds in both letterings: taller
+x-height (PICNIC naive 0.47 → 0.36), clockwise o and rounded r/s (BRAVO solver 0.82 → 0.85,
+SKY 0.84 → 0.85), solver start delay when the plan nears the airspace edge (KITES, ENCORE,
+FINALE left the airspace). Cursive bot table (solver / heuristic / sloppy / naive / null):
+
+| Level | Solver | Heuristic | Sloppy | Naive | Null |
+|---|---|---|---|---|---|
+| 1 SKY | 0.85 | 0.85 | 0.82 | 0.15 | 0.00 |
+| 2 HELLO | 0.98 | 0.98 | 0.79 | 0.13 | 0.00 |
+| 3 WAVE | 0.92 | 0.92 | 0.87 | 0.00 | 0.00 |
+| 4 FAIR | 0.89 | 0.88 | 0.65 | 0.08 | 0.00 |
+| 5 KITES | 0.89 | 0.89 | 0.76 | 0.05 | 0.00 |
+| 6 PICNIC | 0.93 | 0.93 | 0.94 | 0.36 | 0.00 |
+| 7 BRAVO | 0.85 | 0.37 | 0.81 | 0.00 | 0.00 |
+| 8 RISE | 0.95 | 0.28 | 0.80 | 0.00 | 0.00 |
+| 9 FLOAT | 0.92 | 0.12 | 0.81 | 0.00 | 0.00 |
+| 10 GUSTY | 0.86 | 0.86 | 0.91 | 0.17 | 0.00 |
+| 11 SUMMER | 0.87 | 0.46 | 0.77 | 0.05 | 0.00 |
+| 12 ENCORE | 0.90 | 0.90 | 0.79 | 0.28 | 0.00 |
+| 13 HOORAY | 0.90 | 0.87 | 0.84 | 0.34 | 0.00 |
+| 14 THANKS | 0.88 | 0.50 | 0.84 | 0.03 | 0.00 |
+| 15 FINALE | 0.88 | 0.88 | 0.89 | 0.26 | 0.00 |
+
+Print scores are unchanged by the solver delay. SKY and BRAVO sit at the 0.85 solver margin.

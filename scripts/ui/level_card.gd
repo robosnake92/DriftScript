@@ -19,7 +19,7 @@ func setup(number: int, id: String, unlocked: bool, stars: int) -> void:
 	_stars = stars
 	disabled = not unlocked
 	var loaded := LevelLoader.load_level(id, GameFlow.balance)
-	_word = loaded.level.word.replace("|", " / ") if loaded.ok() else ""
+	_word = Glyphs.display(loaded.level.word).replace("|", " / ") if loaded.ok() else ""
 	pressed.connect(func() -> void: chosen.emit(level_id))
 	queue_redraw()
 
